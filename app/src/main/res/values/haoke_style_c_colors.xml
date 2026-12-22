@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Haoke Style C (Frosted Mint Glassmorphism) Design Tokens -->
+<resources>
+    <!-- Light Frosted Mint Canvas & Glass Surfaces -->
+    <color name="haoke_c_bg_mint_top">#DDF5EE</color>
+    <color name="haoke_c_bg_glacier_mid">#DCEBFB</color>
+    <color name="haoke_c_bg_pearl_bottom">#F3F7FB</color>
+    <color name="haoke_c_glass_card_top">#D8FFFFFF</color>
+    <color name="haoke_c_glass_card_bottom">#C8F4F9FC</color>
+    <color name="haoke_c_glass_card_stroke">#EBFFFFFF</color>
+    <color name="haoke_c_glass_tile_bg">#D4FFFFFF</color>
+    <color name="haoke_c_glass_pill_bg">#B8E6F1F5</color>
+    <color name="haoke_c_circle_btn_bg">#CCFFFFFF</color>
+    <color name="haoke_c_dialog_light">#FAFFFFFF</color>
+    <color name="haoke_c_popup_light">#F8FFFFFF</color>
+    <color name="haoke_c_drawer_light">#F5EEF6F8</color>
+    <color name="haoke_c_divider_light">#1A0F2537</color>
+
+    <!-- Dark Aurora Frost Canvas & Glass Surfaces -->
+    <color name="haoke_c_bg_dark_top">#0B1922</color>
+    <color name="haoke_c_bg_dark_mid">#102431</color>
+    <color name="haoke_c_bg_dark_bottom">#0D1A25</color>
+    <color name="haoke_c_glass_dark_top">#D6162C3A</color>
+    <color name="haoke_c_glass_dark_bottom">#C811222E</color>
+    <color name="haoke_c_glass_dark_stroke">#28FFFFFF</color>
+    <color name="haoke_c_glass_tile_dark">#CC162B39</color>
+    <color name="haoke_c_glass_pill_dark">#B81D3646</color>
+    <color name="haoke_c_circle_btn_dark">#B8193140</color>
+    <color name="haoke_c_dialog_dark">#F5142330</color>
+    <color name="haoke_c_popup_dark">#F5162735</color>
+    <color name="haoke_c_drawer_dark">#F50E1E29</color>
+    <color name="haoke_c_divider_dark">#24E2F1F8</color>
+
+    <!-- Brand & Semantic Accents -->
+    <color name="haoke_c_accent_teal">#0D9488</color>
+    <color name="haoke_c_accent_teal_dark">#0F766E</color>
+    <color name="haoke_c_accent_teal_bright">#14B8A6</color>
+    <color name="haoke_c_accent_teal_light_darkmode">#2DD4BF</color>
+    <color name="haoke_c_accent_teal_soft">#D9F5EE</color>
+    <color name="haoke_c_accent_teal_soft_dark">#3314B8A6</color>
+    <color name="haoke_c_accent_blue_soft">#DCEEFF</color>
+    <color name="haoke_c_accent_blue_soft_dark">#3338BDF8</color>
+    <color name="haoke_c_accent_blue_ink">#0284C7</color>
+    <color name="haoke_c_accent_blue_ink_dark">#7DD3FC</color>
+
+    <color name="haoke_c_income_light">#16A34A</color>
+    <color name="haoke_c_income_dark">#34D399</color>
+    <color name="haoke_c_expense_light">#E14D5A</color>
+    <color name="haoke_c_expense_dark">#FB7185</color>
+
+    <!-- Typography Ink -->
+    <color name="haoke_c_ink_primary_light">#0F2537</color>
+    <color name="haoke_c_ink_secondary_light">#5C7285</color>
+    <color name="haoke_c_ink_primary_dark">#F0F7FA</color>
+    <color name="haoke_c_ink_secondary_dark">#9AB0C0</color>
+    <color name="haoke_c_progress_track_light">#3D64748B</color>
+    <color name="haoke_c_progress_track_dark">#40CBD5E1</color>
+
+    <!-- Widget Frosted Palette -->
+    <color name="haoke_c_widget_bg_start">#F2ECF8F6</color>
+    <color name="haoke_c_widget_bg_end">#F2EBF3FB</color>
+    <color name="haoke_c_widget_stroke">#F0FFFFFF</color>
+    <color name="haoke_c_widget_item_bg">#CCFFFFFF</color>
+</resources>

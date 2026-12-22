@@ -61,6 +61,18 @@ public class HomeAccountsExpandableAdapter
     private final boolean mHideBalances;
     private final CurrencyService mCurrencyService;
     private final HashMap<Long, InvestmentSummary> mInvestmentSummaries = new HashMap<>();
+    private final HashMap<Long, CreditBadge> mCreditBadges = new HashMap<>();
+    private final boolean mIsDarkTheme;
+
+    public static final class CreditBadge {
+        public final String label;
+        public final boolean highlight;
+
+        public CreditBadge(String label, boolean highlight) {
+            this.label = label;
+            this.highlight = highlight;
+        }
+    }
 
     public HomeAccountsExpandableAdapter(Context context, List<String> accountTypes,
                                          HashMap<String, List<QueryAccountBills>> accountsByType,
@@ -73,6 +85,15 @@ public class HomeAccountsExpandableAdapter
         mHideReconciled = hideReconciled;
         mHideBalances = hideBalances;
         mCurrencyService = new CurrencyService(mContext);
+        mIsDarkTheme = new UIHelper(mContext).isUsingDarkTheme();
+    }
+
+    public void setCreditBadges(java.util.Map<Long, CreditBadge> badges) {
+        mCreditBadges.clear();
+        if (badges != null) {
+            mCreditBadges.putAll(badges);
+        }
+        notifyDataSetChanged();
     }
 
     @Override
@@ -126,6 +147,8 @@ public class HomeAccountsExpandableAdapter
             holder = new ViewHolderAccountBills();
             if (investmentGroup) {
                 rowView = inflater.inflate(R.layout.item_account_bills_investment, null);
+                holder.cardSlice = rowView.findViewById(R.id.haokeAccountRowCardSlice);
+                holder.rowDivider = rowView.findViewById(R.id.haokeAccountRowDivider);
                 holder.txtAccountName = rowView.findViewById(R.id.textViewItemAccountName);
                 holder.txtAccountName.setTypeface(null, Typeface.BOLD);
                 holder.imgAccountType = rowView.findViewById(R.id.imageViewAccountType);
@@ -138,8 +161,11 @@ public class HomeAccountsExpandableAdapter
                 holder.txtGainLoss = rowView.findViewById(R.id.textViewGainLoss);
             } else {
                 rowView = inflater.inflate(R.layout.item_account_bills, null);
+                holder.cardSlice = rowView.findViewById(R.id.haokeAccountRowCardSlice);
+                holder.rowDivider = rowView.findViewById(R.id.haokeAccountRowDivider);
                 holder.txtAccountName = rowView.findViewById(R.id.textViewItemAccountName);
                 holder.txtAccountName.setTypeface(null, Typeface.BOLD);
+                holder.txtCreditBadge = rowView.findViewById(R.id.textViewCreditBadge);
                 holder.imgAccountType = rowView.findViewById(R.id.imageViewAccountType);
                 holder.txtAccountTotal = rowView.findViewById(R.id.textViewItemAccountTotal);
                 holder.txtAccountTotal.setTypeface(null, Typeface.BOLD);
@@ -154,10 +180,22 @@ public class HomeAccountsExpandableAdapter
             rowView.setTag(holder);
         }
         holder = (ViewHolderAccountBills) rowView.getTag();
+        if (holder.cardSlice != null) {
+            holder.cardSlice.setBackgroundResource(mIsDarkTheme
+                    ? R.drawable.bg_haoke_card_mid_dark
+                    : R.drawable.bg_haoke_card_mid_light);
+        }
+        if (holder.rowDivider != null) {
+            holder.rowDivider.setVisibility(isExpanded ? View.GONE : View.VISIBLE);
+        }
+        if (holder.txtCreditBadge != null) {
+            holder.txtCreditBadge.setVisibility(View.GONE);
+        }
 
         UIHelper uiHelper = new UIHelper(getContext());
-        int iconSize = 30;
-        int iconColor = uiHelper.getSecondaryTextColor();
+        int iconSize = 20;
+        int iconColor = ContextCompat.getColor(mContext,
+                mIsDarkTheme ? R.color.haoke_c_accent_teal_light_darkmode : R.color.haoke_c_accent_teal);
 
         if (investmentGroup) {
             InvestmentSummary summary = getInvestmentGroupSummary(accountType);
@@ -204,13 +242,21 @@ public class HomeAccountsExpandableAdapter
         } else {
             QueryAccountBills total = mTotalsByType.get(accountType);
             if (total != null) {
-                String totalDisplay = mHideBalances ? "****" : mCurrencyService.getBaseCurrencyFormatted(MoneyFactory.fromDouble(total.getTotalBaseConvRate()));
+                double groupTotalVal = total.getTotalBaseConvRate();
+                String totalDisplay = mHideBalances ? "****" : mCurrencyService.getBaseCurrencyFormatted(MoneyFactory.fromDouble(groupTotalVal));
                 holder.txtAccountTotal.setText(totalDisplay);
+                int amountColor = groupTotalVal < 0
+                        ? ContextCompat.getColor(mContext, mIsDarkTheme ? R.color.haoke_c_expense_dark : R.color.haoke_c_expense_light)
+                        : ContextCompat.getColor(mContext, mIsDarkTheme ? R.color.haoke_c_ink_primary_dark : R.color.haoke_c_ink_primary_light);
+                holder.txtAccountTotal.setTextColor(amountColor);
                 if (!mHideReconciled) {
                     String reconciledDisplay = mHideBalances ? "****" : mCurrencyService.getBaseCurrencyFormatted(MoneyFactory.fromDouble(total.getReconciledBaseConvRate()));
                     holder.txtAccountReconciled.setText(reconciledDisplay);
                 }
-                holder.txtAccountName.setText(total.getAccountName());
+                int childCount = getChildrenCount(groupPosition);
+                String arrow = isExpanded ? "▾ " : "▸ ";
+                String countSuffix = !isExpanded ? " (" + childCount + ")" : "";
+                holder.txtAccountName.setText(arrow + total.getAccountName() + countSuffix);
             }
             if (!TextUtils.isEmpty(accountType)) {
                 if (AccountTypes.CASH.toString().equalsIgnoreCase(accountType)) {
@@ -319,8 +365,11 @@ public class HomeAccountsExpandableAdapter
                     null);
 
             holder = new ViewHolderAccountBills();
+            holder.cardSlice = rowView.findViewById(R.id.haokeAccountRowCardSlice);
+            holder.rowDivider = rowView.findViewById(R.id.haokeAccountRowDivider);
             holder.txtAccountName = rowView.findViewById(R.id.textViewItemAccountName);
             holder.txtAccountName.setTypeface(null, Typeface.NORMAL);
+            holder.txtCreditBadge = rowView.findViewById(R.id.textViewCreditBadge);
 
             if (investmentAccount) {
                 holder.imgAccountType = rowView.findViewById(R.id.imageViewAccountType);
@@ -336,7 +385,7 @@ public class HomeAccountsExpandableAdapter
                 holder.imgAccountType = rowView.findViewById(R.id.imageViewAccountType);
                 holder.txtAccountTotal = rowView.findViewById(R.id.textViewItemAccountTotal);
                 holder.txtAccountReconciled = rowView.findViewById(R.id.textViewItemAccountTotalReconciled);
-                holder.txtAccountTotal.setTypeface(null, Typeface.NORMAL);
+                holder.txtAccountTotal.setTypeface(null, Typeface.BOLD);
                 holder.imgAccountType.setVisibility(View.INVISIBLE);
             }
 
@@ -345,6 +394,15 @@ public class HomeAccountsExpandableAdapter
             rowView.setTag(holder);
         }
         holder = (ViewHolderAccountBills) rowView.getTag();
+        if (holder.cardSlice != null) {
+            holder.cardSlice.setBackgroundResource(mIsDarkTheme
+                    ? R.drawable.bg_haoke_card_mid_dark
+                    : R.drawable.bg_haoke_card_mid_light);
+        }
+        if (holder.rowDivider != null) {
+            boolean isLastRowOfAll = isLastChild && (groupPosition == getGroupCount() - 1);
+            holder.rowDivider.setVisibility(isLastRowOfAll ? View.GONE : View.VISIBLE);
+        }
 
         QueryAccountBills account = getAccountData(groupPosition, childPosition);
 
@@ -399,14 +457,42 @@ public class HomeAccountsExpandableAdapter
             }
         } else {
             // import formatted
-            String value = mHideBalances ? "****" : mCurrencyService.getCurrencyFormatted(account.getCurrencyId(), MoneyFactory.fromDouble(account.getTotal()));
+            double acctVal = account.getTotal();
+            String value = mHideBalances ? "****" : mCurrencyService.getCurrencyFormatted(account.getCurrencyId(), MoneyFactory.fromDouble(acctVal));
             // set amount value
             holder.txtAccountTotal.setText(value);
+            int amountColor = acctVal < 0
+                    ? ContextCompat.getColor(mContext, mIsDarkTheme ? R.color.haoke_c_expense_dark : R.color.haoke_c_expense_light)
+                    : ContextCompat.getColor(mContext, mIsDarkTheme ? R.color.haoke_c_ink_primary_dark : R.color.haoke_c_ink_primary_light);
+            holder.txtAccountTotal.setTextColor(amountColor);
+
+            // Credit card due / interest-free frosted pill badge (populated asynchronously)
+            if (holder.txtCreditBadge != null) {
+                CreditBadge badge = mCreditBadges.get(account.getAccountId());
+                if (badge != null && !TextUtils.isEmpty(badge.label)) {
+                    holder.txtCreditBadge.setVisibility(View.VISIBLE);
+                    holder.txtCreditBadge.setText(badge.label);
+                    if (badge.highlight) {
+                        holder.txtCreditBadge.setBackgroundResource(mIsDarkTheme
+                                ? R.drawable.bg_haoke_mint_pill_dark : R.drawable.bg_haoke_mint_pill_light);
+                        holder.txtCreditBadge.setTextColor(ContextCompat.getColor(mContext,
+                                mIsDarkTheme ? R.color.haoke_c_accent_teal_light_darkmode : R.color.haoke_c_accent_teal));
+                    } else {
+                        holder.txtCreditBadge.setBackgroundResource(mIsDarkTheme
+                                ? R.drawable.bg_haoke_sub_pill_dark : R.drawable.bg_haoke_sub_pill_light);
+                        holder.txtCreditBadge.setTextColor(ContextCompat.getColor(mContext,
+                                mIsDarkTheme ? R.color.haoke_c_ink_secondary_dark : R.color.haoke_c_ink_secondary_light));
+                    }
+                } else {
+                    holder.txtCreditBadge.setVisibility(View.GONE);
+                }
+            }
 
             // reconciled
             if(mHideReconciled) {
                 holder.txtAccountReconciled.setVisibility(View.GONE);
             } else {
+                holder.txtAccountReconciled.setVisibility(View.VISIBLE);
                 value = mHideBalances ? "****" : mCurrencyService.getCurrencyFormatted(account.getCurrencyId(), MoneyFactory.fromDouble(account.getReconciled()));
                 holder.txtAccountReconciled.setText(value);
             }
@@ -437,7 +523,10 @@ public class HomeAccountsExpandableAdapter
     }
 
     private class ViewHolderAccountBills {
+        View cardSlice;
+        View rowDivider;
         TextView txtAccountName;
+        TextView txtCreditBadge;
         TextView txtAccountTotal;
         TextView txtAccountReconciled;
         TextView txtCashBalance;

@@ -53,6 +53,52 @@
             android:text="@string/application_copyright"/>
 
         <com.money.manager.ex.view.RobotoTextView
+            android:id="@+id/textViewHaokeEditionNote"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginTop="6dp"
+            android:gravity="center_horizontal"
+            android:text="@string/haoke_edition_note"/>
+
+        <com.money.manager.ex.view.RobotoTextView
+            android:id="@+id/textViewHaokeTools"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:text="@string/haoke_tools_site"/>
+
+        <com.money.manager.ex.view.RobotoTextView
+            android:id="@+id/textViewHaokeSource"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginTop="4dp"
+            android:gravity="center_horizontal"
+            android:text="GPL v3 Source"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonHaokeCheckUpdate"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_haoke_fab_pill"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            android:stateListAnimator="@null"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:textSize="13.5sp"
+            android:textStyle="bold" />
+
+        <com.money.manager.ex.view.RobotoTextView
             android:id="@+id/textViewWebSite"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

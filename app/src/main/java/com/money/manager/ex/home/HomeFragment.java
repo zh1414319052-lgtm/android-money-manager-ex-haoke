@@ -43,6 +43,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.MenuHost;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
@@ -51,8 +52,14 @@ import androidx.lifecycle.Lifecycle;
 import androidx.loader.app.LoaderManager;
 import androidx.loader.content.Loader;
 
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.mikepenz.google_material_typeface_library.GoogleMaterial;
+import com.money.manager.ex.haoke.HaokeBillImportActivity;
+import com.money.manager.ex.haoke.HaokeDataStore;
+import com.money.manager.ex.haoke.HaokeFinanceEngine;
+import com.money.manager.ex.haoke.HaokeHealthDashboardActivity;
+import com.money.manager.ex.haoke.HaokeLanSyncActivity;
+import com.money.manager.ex.haoke.HaokeMotionHelper;
+import com.money.manager.ex.haoke.HaokeQuickEntryActivity;
 import com.money.manager.ex.Constants;
 import com.money.manager.ex.MmexApplication;
 import com.money.manager.ex.R;
@@ -138,9 +145,16 @@ public class HomeFragment
     // This is the collapsible list of account groups with accounts.
     private ExpandableListView mExpandableListView;
     private ViewGroup linearHome, linearFooter, linearWelcome;
+    private View mHeroHeaderView, mMonthlyFooterView;
     private TextView txtTotalAccounts, txtFooterSummary, txtFooterSummaryReconciled;
+    private TextView txtHeroNetWorthValue, txtHeroAssetsValue, txtHeroDebtValue;
+    private TextView txtMonthlyHeaderTitle, txtMonthlySavingsRate;
     private ProgressBar prgAccountBills;
-    private FloatingActionButton mFloatingActionButton;
+    private TextView mFloatingActionButton;
+    private HomeAccountsExpandableAdapter mAccountsAdapter;
+    private double mGrandAssets = 0.0;
+    private double mGrandDebt = 0.0;
+    private boolean mEntrancePlayed = false;
 
     /**
      * List of account types in lowercase (i.e. checking, investment, ...)
@@ -229,15 +243,19 @@ public class HomeFragment
         prgAccountBills = view.findViewById(R.id.progressAccountBills);
 
         mFloatingActionButton = view.findViewById(R.id.fab);
-        mFloatingActionButton.setOnClickListener(new OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(getActivity(), CheckingTransactionEditActivity.class);
-                intent.putExtra(EditTransactionActivityConstants.KEY_TRANS_SOURCE, "HomeFragment.java");
-                intent.setAction(Intent.ACTION_INSERT);
-                startActivity(intent);
-            }
-        });
+        if (mFloatingActionButton != null) {
+            mFloatingActionButton.setText(HaokeDataStore.tr(getActivity(), "+ 记一笔", "+ Add"));
+            HaokeMotionHelper.attachPressScale(mFloatingActionButton, 0.95f);
+            mFloatingActionButton.setOnClickListener(new OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(getActivity(), CheckingTransactionEditActivity.class);
+                    intent.putExtra(EditTransactionActivityConstants.KEY_TRANS_SOURCE, "HomeFragment.java");
+                    intent.setAction(Intent.ACTION_INSERT);
+                    startActivity(intent);
+                }
+            });
+        }
 
         return view;
     }
@@ -249,6 +267,7 @@ public class HomeFragment
 
         mExpandableListView.setOnScrollListener(new AbsListView.OnScrollListener() {
             private boolean isFabVisible = true;
+            private int lastFirstVisible = 0;
 
             @Override
             public void onScrollStateChanged(AbsListView view, int scrollState) {
@@ -256,13 +275,14 @@ public class HomeFragment
 
             @Override
             public void onScroll(AbsListView view, int firstVisibleItem, int visibleItemCount, int totalItemCount) {
-                if (firstVisibleItem > 0 && isFabVisible) {
+                if (firstVisibleItem > lastFirstVisible && firstVisibleItem > 0 && isFabVisible) {
                     hideFab();
                     isFabVisible = false;
-                } else if (firstVisibleItem == 0 && !isFabVisible) {
+                } else if ((firstVisibleItem < lastFirstVisible || firstVisibleItem == 0) && !isFabVisible) {
                     showFab();
                     isFabVisible = true;
                 }
+                lastFirstVisible = firstVisibleItem;
             }
         });
     }
@@ -370,37 +390,80 @@ public class HomeFragment
                         income = data.getDouble(data.getColumnIndexOrThrow(IncomeVsExpenseReportEntity.Income));
                     }
                 }
-                TextView txtIncome = getActivity().findViewById(R.id.textViewIncome);
-                TextView txtExpenses = getActivity().findViewById(R.id.textViewExpenses);
-                TextView txtDifference = getActivity().findViewById(R.id.textViewDifference);
+                View scope = mMonthlyFooterView != null ? mMonthlyFooterView : getView();
+                if (scope == null) break;
+                TextView txtIncome = scope.findViewById(R.id.textViewIncome);
+                TextView txtExpenses = scope.findViewById(R.id.textViewExpenses);
+                TextView txtDifference = scope.findViewById(R.id.textViewDifference);
+                double absExp = Math.abs(expenses);
+                double diff = income - absExp;
+
+                // Dynamic localized month header + live savings rate pill
+                if (txtMonthlyHeaderTitle != null) {
+                    Calendar cal = Calendar.getInstance();
+                    int y = cal.get(Calendar.YEAR);
+                    int m = cal.get(Calendar.MONTH) + 1;
+                    txtMonthlyHeaderTitle.setText(HaokeDataStore.tr(getActivity(),
+                            y + "年" + m + "月收支与预算",
+                            String.format(java.util.Locale.US, "%04d-%02d Cash Flow & Budget", y, m)));
+                }
+                if (txtMonthlySavingsRate != null) {
+                    if (income > 0.005 && !mHideBalances) {
+                        double rate = ((income - absExp) / income) * 100.0;
+                        txtMonthlySavingsRate.setText(HaokeDataStore.tr(getActivity(),
+                                String.format(java.util.Locale.US, "结余率 %.1f%%", rate),
+                                String.format(java.util.Locale.US, "Save %.1f%%", rate)));
+                        txtMonthlySavingsRate.setVisibility(View.VISIBLE);
+                    } else {
+                        txtMonthlySavingsRate.setVisibility(View.GONE);
+                    }
+                }
+
                 // set value
                 if (txtIncome != null)
                     txtIncome.setText(mHideBalances ? "****" : mCurrencyService.getCurrencyFormatted(mCurrencyService.getBaseCurrencyId(),
                             MoneyFactory.fromDouble(income)));
                 if (txtExpenses != null)
                     txtExpenses.setText(mHideBalances ? "****" : mCurrencyService.getCurrencyFormatted(mCurrencyService.getBaseCurrencyId(),
-                            MoneyFactory.fromDouble(Math.abs(expenses))));
-                if (txtDifference != null)
-                    txtDifference.setText(mHideBalances ? "****" : mCurrencyService.getCurrencyFormatted(mCurrencyService.getBaseCurrencyId(),
-                            MoneyFactory.fromDouble(income - Math.abs(expenses))));
+                            MoneyFactory.fromDouble(absExp)));
+                if (txtDifference != null) {
+                    String diffText = mHideBalances ? "****" : mCurrencyService.getCurrencyFormatted(mCurrencyService.getBaseCurrencyId(),
+                            MoneyFactory.fromDouble(diff));
+                    if (!mHideBalances && diff > 0 && !diffText.startsWith("+")) {
+                        diffText = "+" + diffText;
+                    }
+                    txtDifference.setText(diffText);
+                    boolean dark = new UIHelper(getActivity()).isUsingDarkTheme();
+                    int diffColor = diff < 0
+                            ? ContextCompat.getColor(getActivity(), dark ? R.color.haoke_c_expense_dark : R.color.haoke_c_expense_light)
+                            : ContextCompat.getColor(getActivity(), dark ? R.color.haoke_c_income_dark : R.color.haoke_c_income_light);
+                    txtDifference.setTextColor(diffColor);
+                }
                 // manage progressbar
-                final ProgressBar barIncome = getActivity().findViewById(R.id.progressBarIncome);
-                final ProgressBar barExpenses = getActivity().findViewById(R.id.progressBarExpenses);
+                final ProgressBar barIncome = scope.findViewById(R.id.progressBarIncome);
+                final ProgressBar barExpenses = scope.findViewById(R.id.progressBarExpenses);
 
                 if (barIncome != null && barExpenses != null) {
-                    barIncome.setMax((int) (Math.abs(income) + Math.abs(expenses)));
-                    barExpenses.setMax((int) (Math.abs(income) + Math.abs(expenses)));
+                    int maxVal = Math.max(1, (int) Math.round(Math.max(Math.abs(income), absExp) * 100.0));
+                    int incProg = (int) Math.round(Math.abs(income) * 100.0);
+                    int expProg = (int) Math.round(absExp * 100.0);
+                    barIncome.setMax(maxVal);
+                    barExpenses.setMax(maxVal);
 
-                    long longDuration = getResources().getInteger(android.R.integer.config_longAnimTime);
-                    ObjectAnimator animationIncome = ObjectAnimator.ofInt(barIncome, "progress", (int) Math.abs(income));
-                    animationIncome.setDuration(longDuration);
-                    animationIncome.setInterpolator(new DecelerateInterpolator());
-                    animationIncome.start();
+                    if (HaokeMotionHelper.isReducedMotion(getActivity())) {
+                        barIncome.setProgress(incProg);
+                        barExpenses.setProgress(expProg);
+                    } else {
+                        ObjectAnimator animationIncome = ObjectAnimator.ofInt(barIncome, "progress", incProg);
+                        animationIncome.setDuration(420);
+                        animationIncome.setInterpolator(new DecelerateInterpolator(1.6f));
+                        animationIncome.start();
 
-                    ObjectAnimator animationExpenses = ObjectAnimator.ofInt(barExpenses, "progress", (int) Math.abs(expenses));
-                    animationExpenses.setDuration(longDuration);
-                    animationExpenses.setInterpolator(new DecelerateInterpolator());
-                    animationExpenses.start();
+                        ObjectAnimator animationExpenses = ObjectAnimator.ofInt(barExpenses, "progress", expProg);
+                        animationExpenses.setDuration(420);
+                        animationExpenses.setInterpolator(new DecelerateInterpolator(1.6f));
+                        animationExpenses.start();
+                    }
                 }
                 break;
         }
@@ -429,6 +492,8 @@ public class HomeFragment
             item.setIcon(uiHelper.getIcon(mHideBalances ?
                     GoogleMaterial.Icon.gmd_visibility : GoogleMaterial.Icon.gmd_visibility_off));
             item.setTitle(mHideBalances ? R.string.show_balances : R.string.hide_balances);
+
+            HaokeMotionHelper.pulsePrivacySwap(txtHeroNetWorthValue, txtHeroAssetsValue, txtHeroDebtValue);
 
             // Refresh the loaders to update the UI
             startLoaders();
@@ -635,38 +700,20 @@ public class HomeFragment
     // Private custom methods.
 
     private void addFooterToExpandableListView(double curTotal, double curReconciled) {
-        // manage footer list view
-        if (linearFooter == null) {
-            linearFooter = (LinearLayout) getActivity().getLayoutInflater().inflate(R.layout.item_account_bills, null);
-            // text view into layout
-            txtFooterSummary = linearFooter.findViewById(R.id.textViewItemAccountTotal);
-            txtFooterSummaryReconciled = linearFooter.findViewById(R.id.textViewItemAccountTotalReconciled);
-            if(mHideReconciled) {
-                txtFooterSummaryReconciled.setVisibility(View.GONE);
-            }
-            // set text
-            TextView txtTextSummary = linearFooter.findViewById(R.id.textViewItemAccountName);
-            txtTextSummary.setText(R.string.summary);
-            // invisible image
-            ImageView imgSummary = linearFooter.findViewById(R.id.imageViewAccountType);
-            imgSummary.setVisibility(View.INVISIBLE);
-            // set color textview
-            txtTextSummary.setTextColor(Color.GRAY);
-            txtFooterSummary.setTextColor(Color.GRAY);
-            if(!mHideReconciled) {
-                txtFooterSummaryReconciled.setTextColor(Color.GRAY);
-            }
+        String formattedTotal = mHideBalances ? "****" : mCurrencyService.getBaseCurrencyFormatted(MoneyFactory.fromDouble(curTotal));
+        txtTotalAccounts.setText(formattedTotal);
+
+        if (txtHeroNetWorthValue != null) {
+            txtHeroNetWorthValue.setText(formattedTotal);
         }
-        // remove footer
-        mExpandableListView.removeFooterView(linearFooter);
-        // set text
-        txtTotalAccounts.setText(mHideBalances ? "****" : mCurrencyService.getBaseCurrencyFormatted(MoneyFactory.fromDouble(curTotal)));
-        txtFooterSummary.setText(txtTotalAccounts.getText());
-        if(!mHideReconciled) {
-            txtFooterSummaryReconciled.setText(mHideBalances ? "****" : mCurrencyService.getBaseCurrencyFormatted(MoneyFactory.fromDouble(curReconciled)));
+        if (txtHeroAssetsValue != null) {
+            txtHeroAssetsValue.setText(mHideBalances ? "****"
+                    : mCurrencyService.getBaseCurrencyFormatted(MoneyFactory.fromDouble(mGrandAssets)));
         }
-        // add footer
-        mExpandableListView.addFooterView(linearFooter, null, false);
+        if (txtHeroDebtValue != null) {
+            txtHeroDebtValue.setText(mHideBalances ? "****"
+                    : mCurrencyService.getBaseCurrencyFormatted(MoneyFactory.fromDouble(mGrandDebt)));
+        }
     }
 
     private void createWelcomeView(View view) {
@@ -763,6 +810,7 @@ public class HomeFragment
 
     private void setUpAccountsList(View view) {
         mExpandableListView = getExpandableListView(view);
+        setupFrostedHeaderAndFooter();
 
         // Handle clicking on an account.
         mExpandableListView.setOnChildClickListener(new ExpandableListView.OnChildClickListener() {
@@ -871,6 +919,119 @@ public class HomeFragment
         return account;
     }
 
+    private void setupFrostedHeaderAndFooter() {
+        if (getActivity() == null || mExpandableListView == null) return;
+        LayoutInflater inflater = getActivity().getLayoutInflater();
+        boolean isDark = new UIHelper(getActivity()).isUsingDarkTheme();
+
+        if (mHeroHeaderView == null) {
+            mHeroHeaderView = inflater.inflate(R.layout.haoke_home_header, mExpandableListView, false);
+
+            TextView lblNetWorth = mHeroHeaderView.findViewById(R.id.txtHeroNetWorthLabel);
+            TextView badgeOffline = mHeroHeaderView.findViewById(R.id.txtHeroOfflineBadge);
+            TextView lblAssets = mHeroHeaderView.findViewById(R.id.txtHeroAssetsLabel);
+            TextView lblDebt = mHeroHeaderView.findViewById(R.id.txtHeroDebtLabel);
+            txtHeroNetWorthValue = mHeroHeaderView.findViewById(R.id.txtHeroNetWorthValue);
+            txtHeroAssetsValue = mHeroHeaderView.findViewById(R.id.txtHeroAssetsValue);
+            txtHeroDebtValue = mHeroHeaderView.findViewById(R.id.txtHeroDebtValue);
+
+            lblNetWorth.setText(HaokeDataStore.tr(getActivity(), "净资产总计（已对账）", "Net Worth (Reconciled)"));
+            badgeOffline.setText(HaokeDataStore.tr(getActivity(), "本地离线", "Local Offline"));
+            lblAssets.setText(HaokeDataStore.tr(getActivity(), "总资产", "Assets"));
+            lblDebt.setText(HaokeDataStore.tr(getActivity(), "信用负债", "Debt"));
+
+            ((TextView) mHeroHeaderView.findViewById(R.id.txtTileQuickTitle)).setText(HaokeDataStore.tr(getActivity(), "极速记账", "Quick Entry"));
+            ((TextView) mHeroHeaderView.findViewById(R.id.txtTileQuickSub)).setText(HaokeDataStore.tr(getActivity(), "模板/短信", "Templates/SMS"));
+            ((TextView) mHeroHeaderView.findViewById(R.id.txtTileImportTitle)).setText(HaokeDataStore.tr(getActivity(), "账单导入", "Bill Import"));
+            ((TextView) mHeroHeaderView.findViewById(R.id.txtTileImportSub)).setText(HaokeDataStore.tr(getActivity(), "微信/支付宝", "WeChat/Alipay"));
+            ((TextView) mHeroHeaderView.findViewById(R.id.txtTileHealthTitle)).setText(HaokeDataStore.tr(getActivity(), "健康体检", "Health Check"));
+            ((TextView) mHeroHeaderView.findViewById(R.id.txtTileHealthSub)).setText(HaokeDataStore.tr(getActivity(), "预算预警", "Budget Alerts"));
+            ((TextView) mHeroHeaderView.findViewById(R.id.txtTileSyncTitle)).setText(HaokeDataStore.tr(getActivity(), "局域网同步", "LAN Sync"));
+            ((TextView) mHeroHeaderView.findViewById(R.id.txtTileSyncSub)).setText(HaokeDataStore.tr(getActivity(), "免云直连", "Zero Cloud"));
+
+            View t1 = mHeroHeaderView.findViewById(R.id.tileQuickEntry);
+            View t2 = mHeroHeaderView.findViewById(R.id.tileBillImport);
+            View t3 = mHeroHeaderView.findViewById(R.id.tileHealthCheck);
+            View t4 = mHeroHeaderView.findViewById(R.id.tileLanSync);
+            HaokeMotionHelper.attachPressScale(t1, 0.975f);
+            HaokeMotionHelper.attachPressScale(t2, 0.975f);
+            HaokeMotionHelper.attachPressScale(t3, 0.975f);
+            HaokeMotionHelper.attachPressScale(t4, 0.975f);
+
+            t1.setOnClickListener(v -> startActivity(new Intent(getActivity(), HaokeQuickEntryActivity.class)));
+            t2.setOnClickListener(v -> startActivity(new Intent(getActivity(), HaokeBillImportActivity.class)));
+            t3.setOnClickListener(v -> startActivity(new Intent(getActivity(), HaokeHealthDashboardActivity.class)));
+            t4.setOnClickListener(v -> startActivity(new Intent(getActivity(), HaokeLanSyncActivity.class)));
+
+            View topCap = mHeroHeaderView.findViewById(R.id.haokeAccountsCardTopCap);
+            if (topCap != null) {
+                topCap.setBackgroundResource(isDark
+                        ? R.drawable.bg_haoke_card_cap_top_dark
+                        : R.drawable.bg_haoke_card_cap_top_light);
+            }
+
+            mExpandableListView.addHeaderView(mHeroHeaderView, null, false);
+
+            if (!mEntrancePlayed) {
+                mEntrancePlayed = true;
+                HaokeMotionHelper.playEntrance(mHeroHeaderView.findViewById(R.id.haokeHeroCard), 0);
+                HaokeMotionHelper.playEntrance(mHeroHeaderView.findViewById(R.id.haokeQuickGridRow1), 1);
+                HaokeMotionHelper.playEntrance(mHeroHeaderView.findViewById(R.id.haokeQuickGridRow2), 2);
+            }
+        }
+
+        if (mMonthlyFooterView == null) {
+            mMonthlyFooterView = inflater.inflate(R.layout.haoke_home_footer, mExpandableListView, false);
+            txtMonthlyHeaderTitle = mMonthlyFooterView.findViewById(R.id.txtMonthlyHeaderTitle);
+            txtMonthlySavingsRate = mMonthlyFooterView.findViewById(R.id.txtMonthlySavingsRate);
+            View bottomCap = mMonthlyFooterView.findViewById(R.id.haokeAccountsCardBottomCap);
+            if (bottomCap != null) {
+                bottomCap.setBackgroundResource(isDark
+                        ? R.drawable.bg_haoke_card_cap_bottom_dark
+                        : R.drawable.bg_haoke_card_cap_bottom_light);
+            }
+            View monthlyCard = mMonthlyFooterView.findViewById(R.id.haokeMonthlyCard);
+            HaokeMotionHelper.attachPressScale(monthlyCard, 0.985f);
+            mExpandableListView.addFooterView(mMonthlyFooterView, null, false);
+        }
+    }
+
+    private void loadCreditCardBadgesAsync() {
+        final FragmentActivity act = getActivity();
+        if (act == null || mAccountsAdapter == null) return;
+        final android.content.Context appCtx = act.getApplicationContext();
+        HaokeDataStore.IO_EXECUTOR.execute(() -> {
+            try {
+                List<HaokeFinanceEngine.CreditCardSummary> summaries =
+                        HaokeFinanceEngine.computeCreditCardSummaries(appCtx);
+                if (summaries == null || summaries.isEmpty()) return;
+                final HashMap<Long, HomeAccountsExpandableAdapter.CreditBadge> map = new HashMap<>();
+                for (HaokeFinanceEngine.CreditCardSummary s : summaries) {
+                    if (s == null || s.config == null) continue;
+                    String label;
+                    if (s.isBestCardToday && s.interestFreeDaysToday > 0) {
+                        label = HaokeDataStore.tr(appCtx,
+                                "免息" + s.interestFreeDaysToday + "天★",
+                                s.interestFreeDaysToday + "d Free ★");
+                        map.put(s.config.accountId, new HomeAccountsExpandableAdapter.CreditBadge(label, true));
+                    } else if (s.daysUntilDue >= 0) {
+                        label = HaokeDataStore.tr(appCtx,
+                                s.daysUntilDue + "天后还款",
+                                "Due " + s.daysUntilDue + "d");
+                        map.put(s.config.accountId, new HomeAccountsExpandableAdapter.CreditBadge(label, false));
+                    }
+                }
+                HaokeDataStore.MAIN_HANDLER.post(() -> {
+                    if (isAdded() && mAccountsAdapter != null) {
+                        mAccountsAdapter.setCreditBadges(map);
+                    }
+                });
+            } catch (Exception e) {
+                Timber.w(e, "loading credit card badges");
+            }
+        });
+    }
+
     private void renderAccountsList(Cursor cursor) {
         linearHome.setVisibility(cursor != null && cursor.getCount() > 0 ? View.VISIBLE : View.GONE);
         linearWelcome.setVisibility(linearHome.getVisibility() == View.GONE ? View.VISIBLE : View.GONE);
@@ -880,20 +1041,23 @@ public class HomeFragment
         mAccountTypes.clear();
         mGrandTotal = MoneyFactory.fromDouble(0);
         mGrandReconciled = MoneyFactory.fromDouble(0);
+        mGrandAssets = 0.0;
+        mGrandDebt = 0.0;
 
         // display individual accounts with balances
         if (cursor != null) {
             showAccountTotals(cursor);
         }
 
-        // write accounts total
+        // write accounts total & Hero card numbers
         addFooterToExpandableListView(mGrandTotal.toDouble(), mGrandReconciled.toDouble());
 
         // create adapter
-        HomeAccountsExpandableAdapter expandableAdapter = new HomeAccountsExpandableAdapter(getActivity(),
+        mAccountsAdapter = new HomeAccountsExpandableAdapter(getActivity(),
                 mAccountTypes, mAccountsByType, mTotalsByType, mHideReconciled, mHideBalances);
         // set adapter and shown
-        mExpandableListView.setAdapter(expandableAdapter);
+        mExpandableListView.setAdapter(mAccountsAdapter);
+        loadCreditCardBadgesAsync();
 
         setVisibilityOfAccountGroups();
         setListViewAccountBillsVisible(true);
@@ -913,6 +1077,11 @@ public class HomeFragment
 
                 mGrandTotal = mGrandTotal.add(MoneyFactory.fromDouble(total));
                 mGrandReconciled = mGrandReconciled.add(MoneyFactory.fromDouble(totalReconciled));
+                if (total >= 0) {
+                    mGrandAssets += total;
+                } else {
+                    mGrandDebt += total;
+                }
 
             String accountType = accountTransaction.getAccountType().toLowerCase();
             QueryAccountBills totalForType;
@@ -981,18 +1150,34 @@ public class HomeFragment
 
     private void hideFab() {
         if (mFloatingActionButton != null) {
+            if (HaokeMotionHelper.isReducedMotion(getActivity())) {
+                mFloatingActionButton.setAlpha(0f);
+                mFloatingActionButton.setClickable(false);
+                return;
+            }
+            mFloatingActionButton.animate().cancel();
             mFloatingActionButton.animate()
-                    .translationY(mFloatingActionButton.getHeight() + 100) // 移出屏幕底部
-                    .setDuration(300)
+                    .translationY(mFloatingActionButton.getHeight() + 120)
+                    .alpha(0f)
+                    .setDuration(200)
                     .start();
+            mFloatingActionButton.setClickable(false);
         }
     }
 
     private void showFab() {
         if (mFloatingActionButton != null) {
+            mFloatingActionButton.setClickable(true);
+            if (HaokeMotionHelper.isReducedMotion(getActivity())) {
+                mFloatingActionButton.setTranslationY(0f);
+                mFloatingActionButton.setAlpha(1f);
+                return;
+            }
+            mFloatingActionButton.animate().cancel();
             mFloatingActionButton.animate()
-                    .translationY(0)
-                    .setDuration(300)
+                    .translationY(0f)
+                    .alpha(1f)
+                    .setDuration(200)
                     .start();
         }
     }

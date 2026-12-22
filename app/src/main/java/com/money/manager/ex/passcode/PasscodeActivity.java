@@ -56,6 +56,7 @@ import javax.crypto.SecretKey;
 
 import com.mikepenz.google_material_typeface_library.GoogleMaterial;
 import com.money.manager.ex.R;
+import com.money.manager.ex.core.HaokeLocaleHelper;
 import com.money.manager.ex.core.UIHelper;
 import com.money.manager.ex.log.ErrorRaisedEvent;
 import com.money.manager.ex.settings.SecuritySettings;
@@ -76,6 +77,11 @@ public class PasscodeActivity extends AppCompatActivity {
 	private static final String KEY_NAME = "yourKey";
 	private Cipher cipher;
 	private KeyStore keyStore;
+
+	@Override
+	protected void attachBaseContext(android.content.Context newBase) {
+		super.attachBaseContext(HaokeLocaleHelper.wrap(newBase));
+	}
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {

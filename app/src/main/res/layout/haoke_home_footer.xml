@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="88dp">
+
+    <!-- Rounded Bottom Cap closing the Grouped Accounts Frosted Glass Card -->
+    <View
+        android:id="@+id/haokeAccountsCardBottomCap"
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp" />
+
+    <!-- 4. Monthly Income vs Expenses & Budget Frosted Glass Card -->
+    <LinearLayout
+        android:id="@+id/haokeMonthlyCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:background="?attr/haokeGlassCardBg"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="3dp"
+        android:onClick="onClickCardViewIncomesVsExpenses"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txtMonthlyHeaderTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:text="@string/income_vs_expenses_current_month"
+                android:textSize="14.5sp"
+                android:textStyle="bold"
+                android:textColor="?attr/haokeInkPrimary" />
+
+            <TextView
+                android:id="@+id/txtMonthlySavingsRate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/haokeAccentPillBg"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp"
+                android:textSize="11.5sp"
+                android:textStyle="bold"
+                android:textColor="?attr/haokeAccentColor"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Income row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/income"
+                android:textSize="12.5sp"
+                android:textColor="?attr/haokeInkSecondary" />
+
+            <TextView
+                android:id="@+id/textViewIncome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="84dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="10dp"
+                android:fontFeatureSettings="tnum"
+                android:singleLine="true"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="?attr/haokeIncomeColor" />
+
+            <ProgressBar
+                android:id="@+id/progressBarIncome"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp"
+                android:layout_height="8dp"
+                android:layout_weight="1"
+                android:indeterminate="false"
+                android:progressDrawable="@drawable/progress_income" />
+        </LinearLayout>
+
+        <!-- Expenses row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/expenses"
+                android:textSize="12.5sp"
+                android:textColor="?attr/haokeInkSecondary" />
+
+            <TextView
+                android:id="@+id/textViewExpenses"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="84dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="10dp"
+                android:fontFeatureSettings="tnum"
+                android:singleLine="true"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="?attr/haokeExpenseColor" />
+
+            <ProgressBar
+                android:id="@+id/progressBarExpenses"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp"
+                android:layout_height="8dp"
+                android:layout_weight="1"
+                android:indeterminate="false"
+                android:progressDrawable="@drawable/progress_expenses" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="11dp"
+            android:layout_marginBottom="9dp"
+            android:background="?attr/haokeDividerColor" />
+
+        <!-- Net Difference footer -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/difference"
+                android:textSize="13sp"
+                android:textColor="?attr/haokeInkSecondary" />
+
+            <TextView
+                android:id="@+id/textViewDifference"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFeatureSettings="tnum"
+                android:singleLine="true"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="?attr/haokeIncomeColor" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

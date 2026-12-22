@@ -56,6 +56,7 @@
 }
 
 # MMEX Data Models & Persistent Serialization
+-keep class com.money.manager.ex.haoke.** { *; }
 -keep class com.money.manager.ex.home.RecentDatabasesProvider { *; }
 -keep class com.money.manager.ex.home.DatabaseMetadata { *; }
 -keep class com.money.manager.ex.sync.PocketBaseSyncEngine$SyncConfig { *; }

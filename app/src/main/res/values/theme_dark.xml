@@ -26,33 +26,58 @@ https://developer.android.com/training/material/theme.html
         <item name="colorPrimary">@color/md_primary</item>
         <item name="colorPrimaryLight">@color/md_primary_light</item>
         <item name="colorAccent">@color/md_accent</item>
-        <!-- text -->
-        <item name="textColor">@color/material_white</item>
-        <!--<item name="android:textColorPrimary">@color/material_grey_900</item>-->
-        <!--<item name="android:textColorSecondary">@color/material_grey_600</item>-->
-        <item name="dividerColor">@color/material_grey_400</item>
+        <!-- text & dividers -->
+        <item name="textColor">@color/haoke_c_ink_primary_dark</item>
+        <item name="android:textColorPrimary">@color/haoke_c_ink_primary_dark</item>
+        <item name="android:textColorSecondary">@color/haoke_c_ink_secondary_dark</item>
+        <item name="dividerColor">@color/haoke_c_divider_dark</item>
+
+        <!-- Edge-to-Edge & Full-Bleed Dark Aurora Frost Backdrop -->
+        <item name="android:windowBackground">@drawable/bg_haoke_canvas_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
 
         <item name="android:windowContentOverlay">@null</item>
-        <item name="actionModeBackground">@color/md_primary_dark</item>
+        <item name="actionModeBackground">@color/haoke_c_accent_teal_dark</item>
         <item name="windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
         <item name="windowActionModeOverlay">true</item>
         <item name="md_dark_theme">true</item>
 
-        <!--<item name="preferenceTheme">@style/PreferenceThemeOverlay</item>-->
+        <!-- Popups, Overflow Menus & AlertDialogs -->
         <item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Material</item>
-        <!-- Toolbar -->
-        <item name="toolbarAppPopupTheme">@style/ThemeOverlay.AppCompat</item>
+        <item name="toolbarAppPopupTheme">@style/HaokePopupOverlay.Dark</item>
+        <item name="popupMenuStyle">@style/HaokePopupMenu.Dark</item>
+        <item name="actionOverflowMenuStyle">@style/HaokePopupMenu.Dark</item>
+        <item name="alertDialogTheme">@style/HaokeAlertDialog.Dark</item>
+        <item name="android:alertDialogTheme">@style/HaokeAlertDialog.Dark</item>
+
+        <!-- Haoke Style C Dark Frost Surface Tokens -->
+        <item name="haokeWindowBackdrop">@drawable/bg_haoke_canvas_dark</item>
+        <item name="haokeGlassCardBg">@drawable/bg_haoke_glass_card_dark</item>
+        <item name="haokeGlassTileBg">@drawable/bg_haoke_glass_tile_dark</item>
+        <item name="haokeGlassPillBg">@drawable/bg_haoke_sub_pill_dark</item>
+        <item name="haokeAccentPillBg">@drawable/bg_haoke_mint_pill_dark</item>
+        <item name="haokeIconMintBg">@drawable/bg_haoke_icon_mint_dark</item>
+        <item name="haokeIconBlueBg">@drawable/bg_haoke_icon_blue_dark</item>
+        <item name="haokeDrawerHeaderBg">@drawable/bg_haoke_drawer_header_dark</item>
+        <item name="haokeToolbarOverlay">@style/HaokeToolbarOverlay.Dark</item>
+        <item name="haokeInkPrimary">@color/haoke_c_ink_primary_dark</item>
+        <item name="haokeInkSecondary">@color/haoke_c_ink_secondary_dark</item>
+        <item name="haokeIncomeColor">@color/haoke_c_income_dark</item>
+        <item name="haokeExpenseColor">@color/haoke_c_expense_dark</item>
+        <item name="haokeAccentColor">@color/haoke_c_accent_teal_light_darkmode</item>
+        <item name="haokeDividerColor">@color/haoke_c_divider_dark</item>
 
         <!-- Colors -->
         <item name="theme_background_color">@android:color/transparent</item>
-        <item name="theme_drawer_background_color">#202020</item>
-        <item name="cardViewBackgroundColor">@color/money_background_dark</item>
-        <item name="holo_blue_color_theme">@color/holo_blue_dark</item>
-        <item name="holo_green_color_theme">@color/holo_green_dark</item>
-        <item name="holo_red_color_theme">@color/holo_red_dark</item>
+        <item name="theme_drawer_background_color">@color/haoke_c_drawer_dark</item>
+        <item name="cardViewBackgroundColor">@color/haoke_c_glass_dark_top</item>
+        <item name="holo_blue_color_theme">@color/haoke_c_accent_blue_ink_dark</item>
+        <item name="holo_green_color_theme">@color/haoke_c_income_dark</item>
+        <item name="holo_red_color_theme">@color/haoke_c_expense_dark</item>
         <item name="row_dark_theme">@android:color/transparent</item>
-        <item name="row_light_theme">@color/holo_dark_row_light</item>
+        <item name="row_light_theme">@color/haoke_c_glass_pill_dark</item>
         <!-- todo <item name="colorButtonNormal"></item>-->
         <!--<item name="colorControlHighlight"></item>-->
 

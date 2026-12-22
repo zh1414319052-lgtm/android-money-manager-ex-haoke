@@ -16,9 +16,9 @@
   ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">MoneyManagerEx</string>
+    <string name="app_name">Money Manager Ex</string>
     <!-- application -->
-    <string name="application_name">MoneyManagerEx</string>
+    <string name="application_name">Money Manager Ex</string>
     <string name="application_definition">მარტივი და ადვილად გამოსაყენებელი პროგრამა პირადი ფინანსების, საბანკო ანგარიშების, ოჯახის ბიუჯეტისა და სხვ. მენეჯმენტისთვის.</string>
     <string name="application_license">ღია წყაროს ლიცენზიები</string>
     <!-- database -->

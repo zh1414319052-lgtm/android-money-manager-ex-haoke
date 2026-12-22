@@ -67,6 +67,8 @@ import com.money.manager.ex.datalayer.SplitCategoryRepository;
 import com.money.manager.ex.datalayer.TaglinkRepository;
 import com.money.manager.ex.domainmodel.AccountTransaction;
 import com.money.manager.ex.domainmodel.RefType;
+import com.money.manager.ex.haoke.HaokeDataStore;
+import com.money.manager.ex.haoke.HaokeSnapshotManager;
 import com.money.manager.ex.domainmodel.SplitCategory;
 import com.money.manager.ex.home.DrawerMenuItem;
 import com.money.manager.ex.home.DrawerMenuItemAdapter;
@@ -909,49 +911,59 @@ public class AllDataListFragment
                 .setMessage(getResources().getQuantityString(R.plurals.plurals_delete_transactions,
                         transactionIds.size(), transactionIds.size()))
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-
-                    for (long transactionId : transactionIds) {
-                        // First delete any splits. See if there are any split records.
-                        SplitCategoryRepository splitRepo = new SplitCategoryRepository(getActivity());
-                        long splitCount = 0;
-                        try (Cursor curSplit = getActivity().getContentResolver().query(splitRepo.getUri(), null,
-                                SplitCategory.TRANSID + "=" + transactionId,
-                                null, SplitCategory.SPLITTRANSID)) {
-                            if (curSplit != null) {
-                                splitCount = curSplit.getCount();
-                            }
+                    final android.app.Activity hostActivity = getActivity();
+                    if (hostActivity == null) return;
+                    final ArrayList<Long> idsCopy = new ArrayList<>(transactionIds);
+                    HaokeDataStore.IO_EXECUTOR.execute(() -> {
+                        if (idsCopy.size() >= 2) {
+                            HaokeSnapshotManager.createSnapshot(
+                                    hostActivity.getApplicationContext(),
+                                    HaokeDataStore.tr(hostActivity,
+                                            "批量删除交易前自动快照 (" + idsCopy.size() + " 条)",
+                                            "Auto snapshot before batch delete (" + idsCopy.size() + " rows)")
+                            );
                         }
+                        boolean failed = false;
+                        for (long transactionId : idsCopy) {
+                            SplitCategoryRepository splitRepo = new SplitCategoryRepository(hostActivity);
+                            long splitCount = 0;
+                            try (Cursor curSplit = hostActivity.getContentResolver().query(splitRepo.getUri(), null,
+                                    SplitCategory.TRANSID + "=" + transactionId,
+                                    null, SplitCategory.SPLITTRANSID)) {
+                                if (curSplit != null) {
+                                    splitCount = curSplit.getCount();
+                                }
+                            }
+                            if (splitCount > 0) {
+                                long deleteResult = hostActivity.getContentResolver().delete(splitRepo.getUri(),
+                                        SplitCategory.TRANSID + "=?",
+                                        new String[]{Long.toString(transactionId)});
+                                if (deleteResult != splitCount) {
+                                    failed = true;
+                                    break;
+                                }
+                            }
+                            TaglinkRepository tagLinkRepo = new TaglinkRepository(hostActivity);
+                            tagLinkRepo.deleteForType(transactionId, RefType.TRANSACTION);
 
-                        if (splitCount > 0) {
-                            long deleteResult = getActivity().getContentResolver().delete(splitRepo.getUri(),
-                                    SplitCategory.TRANSID + "=?",
+                            AccountTransactionRepository repo = new AccountTransactionRepository(hostActivity);
+                            long deleteResult = hostActivity.getContentResolver().delete(repo.getUri(),
+                                    AccountTransaction.TRANSID + "=?",
                                     new String[]{Long.toString(transactionId)});
-                            if (deleteResult != splitCount) {
-                                Toast.makeText(getActivity(), R.string.db_delete_failed, Toast.LENGTH_SHORT).show();
-
-                                return;
+                            if (deleteResult == 0) {
+                                failed = true;
+                                break;
                             }
                         }
-
-                        // Delete Tags
-                        TaglinkRepository tagLinkRepo = new TaglinkRepository(getActivity());
-                        tagLinkRepo.deleteForType(transactionId, RefType.TRANSACTION);
-
-                        // Delete the transaction.
-                        AccountTransactionRepository repo = new AccountTransactionRepository(getActivity());
-
-                        long deleteResult = getActivity().getContentResolver().delete(repo.getUri(),
-                                AccountTransaction.TRANSID + "=?",
-                                new String[]{Long.toString(transactionId)});
-                        if (deleteResult == 0) {
-                            Toast.makeText(getActivity(), R.string.db_delete_failed, Toast.LENGTH_SHORT).show();
-
-                            return;
-                        }
-                    }
-
-                    // restart loader
-                    loadData();
+                        final boolean hadError = failed;
+                        HaokeDataStore.MAIN_HANDLER.post(() -> {
+                            if (!isAdded() || getActivity() == null) return;
+                            if (hadError) {
+                                Toast.makeText(getActivity(), R.string.db_delete_failed, Toast.LENGTH_SHORT).show();
+                            }
+                            loadData();
+                        });
+                    });
                 })
                 .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.cancel())
                 .show();
@@ -1073,6 +1085,9 @@ public class AllDataListFragment
             long checkedItemsCount = positionChecked.size();
 
             for (int i = 0; i < checkedItemsCount; i++) {
+                if (!positionChecked.valueAt(i)) {
+                    continue;
+                }
                 int position = positionChecked.keyAt(i);
                 if (cursor.moveToPosition(position)) {
                     transIds.add(cursor.getLong(cursor.getColumnIndexOrThrow(QueryAllData.ID)));

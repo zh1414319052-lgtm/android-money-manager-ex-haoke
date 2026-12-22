@@ -16,9 +16,9 @@
   ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">مونیمنیجر ای اکس</string>
+    <string name="app_name">Money Manager Ex</string>
     <!-- application -->
-    <string name="application_name">مونیمنیجر</string>
+    <string name="application_name">Money Manager Ex</string>
     <string name="application_definition">ایک سادہ اور استعمال کے لیے آسان اپلیکیشن جس سے ہم زاتی مالیات، بینک خاتمے، فیملی بجٹ وغیرہ کا انتظام کر سکتے ہیں.</string>
     <string name="application_license">اوپن سورس لائسنس</string>
     <!-- database -->

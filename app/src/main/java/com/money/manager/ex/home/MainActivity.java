@@ -80,6 +80,8 @@ import com.money.manager.ex.nestedcategory.NestedCategoryListFragment;
 import com.money.manager.ex.passcode.PasscodeActivity;
 import com.money.manager.ex.R;
 import com.money.manager.ex.about.AboutActivity;
+import com.money.manager.ex.haoke.HaokeHubActivity;
+import com.money.manager.ex.haoke.HaokeUpdateManager;
 import com.money.manager.ex.account.AccountListFragment;
 import com.money.manager.ex.account.AccountTransactionListFragment;
 import com.money.manager.ex.budget.BudgetListActivity;
@@ -211,7 +213,7 @@ public class MainActivity
             finish();
             return;
         }
-        Amplitude amplitude = MmexApplication.getAmplitude();
+        Amplitude amplitude = MmexApplication.ensureAmplitudeIfOptedIn(this);
 
         // Reset the request for restart. If we are in onCreate, we are restarting already.
         setRestartActivity(false);
@@ -256,7 +258,9 @@ public class MainActivity
                     .format(DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS"));
             infoService.setInfoValue(InfoKeys.UID, uid);
         }
-        amplitude.setUserId(uid);
+        if (amplitude != null) {
+            amplitude.setUserId(uid);
+        }
 
         // fragments
         initHomeFragment();
@@ -317,7 +321,17 @@ public class MainActivity
         // check if restart activity
         if (isRestartActivitySet()) {
             restartActivity(); // restart and exit
+            return;
         }
+
+        // Quiet foreground signed update check (throttled, non-intrusive)
+        HaokeUpdateManager.checkQuietlyInForeground(this);
+    }
+
+    @Override
+    protected void onPause() {
+        HaokeUpdateManager.cancelForegroundChecks();
+        super.onPause();
     }
 
     @Override
@@ -667,6 +681,8 @@ public class MainActivity
             startActivity(new Intent(MainActivity.this, SearchActivity.class));
         } else if (itemId == R.id.menu_report_categories) {
             startActivity(new Intent(this, CategoriesReportActivity.class));
+        } else if (itemId == R.id.menu_haoke_toolbox) {
+            startActivity(new Intent(MainActivity.this, HaokeHubActivity.class));
         } else if (itemId == R.id.menu_settings) {
             startActivity(new Intent(MainActivity.this, SettingsActivity.class));
         } else if (itemId == R.id.menu_general_report_group) {
@@ -1167,6 +1183,12 @@ public class MainActivity
         }
 
 
+
+        // Haoke Community Edition Toolbox
+        menuItems.add(new DrawerMenuItem().withId(R.id.menu_haoke_toolbox)
+                .withText(getString(R.string.haoke_toolbox_title))
+                .withIconDrawable(uiHelper.getIcon(GoogleMaterial.Icon.gmd_extension)
+                        .color(iconColor)));
 
         // Settings
         menuItems.add(new DrawerMenuItem().withId(R.id.menu_settings)

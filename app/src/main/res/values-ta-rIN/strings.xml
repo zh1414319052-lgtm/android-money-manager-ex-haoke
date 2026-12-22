@@ -16,9 +16,9 @@
   ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">பண மேலாளர் இஎக்ஸ்</string>
+    <string name="app_name">Money Manager Ex</string>
     <!-- application -->
-    <string name="application_name">பண மேலாளர் இஎக்ஸ்</string>
+    <string name="application_name">Money Manager Ex</string>
     <string name="application_definition">தனிப்பட்ட நிதிகள், வங்கிக் கணக்குகள், குடும்ப பட்ஜெட் மற்றும் பலவற்றை நிர்வகிக்க எளிய மற்றும் பயன்படுத்த எளிதான பயன்பாடு.</string>
     <string name="application_credits">ஆண்ட்ராய்டு திட்டத்திற்கான Money Manager Ex, ActionBarSherlock நூலகத்தைப் பயன்படுத்துகிறது</string>
     <string name="application_license">திறந்த மூல உரிமங்கள்</string>

@@ -111,10 +111,9 @@ public class GeneralSettingsFragment
         final SwitchPreferenceCompat sPreference = findPreference(getString(R.string.pref_anonymous_usage));
         if (sPreference != null) {
             sPreference.setOnPreferenceChangeListener((preference, newValue) -> {
-                // Handle the switch state change
+                // Handle the switch state change without initializing SDK when OFF (fix #3117)
                 boolean isChecked = (Boolean) newValue;
-                MmexApplication.getAmplitude().getConfiguration().setOptOut(!isChecked);
-                // Add your logic here based on the switch state
+                MmexApplication.setAmplitudeOptIn(requireContext(), isChecked);
                 return true; // Return true to persist the preference change
             });
         }

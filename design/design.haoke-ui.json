@@ -1,0 +1,1283 @@
+{
+  "format": "haoke-ui-design",
+  "version": 1,
+  "id": "mmex-frosted-mint-v2",
+  "name": "资金管理器扩展版 · 冰雾拟态毛玻璃 (Style C)",
+  "revision": 2,
+  "tokens": {
+    "bg_mint_top": "#DDF5EE",
+    "bg_glacier_mid": "#DCEBFB",
+    "bg_pearl_bottom": "#F3F7FB",
+    "bg_dark_top": "#0B1922",
+    "bg_dark_mid": "#102431",
+    "bg_dark_bottom": "#0D1A25",
+    "glass_card_top": "#FFFFFFD8",
+    "glass_card_bottom": "#F4F9FCC8",
+    "glass_card_stroke": "#FFFFFFEB",
+    "glass_card_shadow": "#0F253714",
+    "glass_pill_bg": "#E9F3F5C8",
+    "glass_dark_top": "#162C3AD4",
+    "glass_dark_bottom": "#11222EC8",
+    "glass_dark_stroke": "#FFFFFF24",
+    "accent_teal": "#0D9488",
+    "accent_teal_bright": "#14B8A6",
+    "accent_teal_soft": "#D9F5EE",
+    "accent_blue_soft": "#DCEEFF",
+    "semantic_income": "#16A34A",
+    "semantic_expense": "#E14D5A",
+    "ink_primary": "#0F2537",
+    "ink_secondary": "#5C7285",
+    "ink_dark_primary": "#F0F7FA",
+    "ink_dark_secondary": "#9AB0C0",
+    "dialog_surface_light": "#FFFFFFFA",
+    "dialog_surface_dark": "#142330F5",
+    "glass_blur_dp": 18
+  },
+  "components": {},
+  "boards": [
+    {
+      "id": "home_light",
+      "name": "首页 · 冰雾拟态毛玻璃 (浅色主态)",
+      "width": 360.0,
+      "height": 740.0,
+      "background": "#E4F2F4",
+      "unit": "dp",
+      "scale": 1,
+      "state": "default_light_populated",
+      "children": [
+        {
+          "id": "bg_mesh",
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 740,
+          "fillGradient": {
+            "type": "linear",
+            "angle": 145,
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": "#DDF5EE"
+              },
+              {
+                "offset": 0.52,
+                "color": "#DCEBFB"
+              },
+              {
+                "offset": 1.0,
+                "color": "#F3F7FB"
+              }
+            ]
+          },
+          "code": "bg_frosted_mint_canvas"
+        },
+        {
+          "id": "orb_mint_tl",
+          "type": "ellipse",
+          "x": 10,
+          "y": 14,
+          "width": 170,
+          "height": 170,
+          "fill": "#A7F3D033"
+        },
+        {
+          "id": "orb_blue_mr",
+          "type": "ellipse",
+          "x": 170,
+          "y": 240,
+          "width": 180,
+          "height": 180,
+          "fill": "#93C5FD2B"
+        },
+        {
+          "id": "top_title",
+          "type": "text",
+          "x": 48,
+          "y": 26,
+          "width": 184,
+          "height": 28,
+          "text": "资金管理器扩展版",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 18,
+          "fontWeight": 700,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "top_btn_eye",
+          "type": "ellipse",
+          "x": 244,
+          "y": 22,
+          "width": 32,
+          "height": 32,
+          "fill": "#FFFFFFC4",
+          "stroke": "#FFFFFFEE",
+          "strokeWidth": 1,
+          "code": "bg_frosted_circle_btn"
+        },
+        {
+          "id": "top_btn_search",
+          "type": "ellipse",
+          "x": 282,
+          "y": 22,
+          "width": 32,
+          "height": 32,
+          "fill": "#FFFFFFC4",
+          "stroke": "#FFFFFFEE",
+          "strokeWidth": 1
+        },
+        {
+          "id": "top_btn_more",
+          "type": "ellipse",
+          "x": 320,
+          "y": 22,
+          "width": 32,
+          "height": 32,
+          "fill": "#FFFFFFC4",
+          "stroke": "#FFFFFFEE",
+          "strokeWidth": 1
+        },
+        {
+          "id": "hero_card",
+          "type": "rect",
+          "x": 16,
+          "y": 66,
+          "width": 328,
+          "height": 116,
+          "radius": 20,
+          "backdropBlur": 18,
+          "fillGradient": {
+            "type": "linear",
+            "angle": 165,
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": "$glass_card_top"
+              },
+              {
+                "offset": 1.0,
+                "color": "$glass_card_bottom"
+              }
+            ]
+          },
+          "stroke": "$glass_card_stroke",
+          "strokeWidth": 1.2,
+          "shadow": {
+            "dx": 0,
+            "dy": 8,
+            "blur": 20,
+            "color": "#0F253714"
+          },
+          "code": "bg_frosted_glass_card"
+        },
+        {
+          "id": "hero_label",
+          "type": "text",
+          "x": 32,
+          "y": 80,
+          "width": 190,
+          "height": 20,
+          "text": "净资产总计（已对账）",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13,
+          "fontWeight": 600,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "hero_offline_pill",
+          "type": "rect",
+          "x": 266,
+          "y": 78,
+          "width": 64,
+          "height": 22,
+          "radius": 11,
+          "fill": "$accent_teal_soft",
+          "stroke": "#14B8A633",
+          "strokeWidth": 1,
+          "code": "bg_frosted_mint_pill"
+        },
+        {
+          "id": "hero_offline_text",
+          "type": "text",
+          "x": 272,
+          "y": 81,
+          "width": 52,
+          "height": 16,
+          "text": "本地离线",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 11,
+          "fontWeight": 600,
+          "align": "center",
+          "fill": "$accent_teal"
+        },
+        {
+          "id": "hero_amount",
+          "type": "text",
+          "x": 32,
+          "y": 103,
+          "width": 296,
+          "height": 34,
+          "text": "¥168,420.50",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 28,
+          "fontWeight": 700,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "hero_assets_pill",
+          "type": "rect",
+          "x": 30,
+          "y": 144,
+          "width": 146,
+          "height": 26,
+          "radius": 10,
+          "fill": "$glass_pill_bg",
+          "code": "bg_frosted_sub_pill"
+        },
+        {
+          "id": "hero_assets_text",
+          "type": "text",
+          "x": 38,
+          "y": 149,
+          "width": 130,
+          "height": 16,
+          "text": "总资产 ¥174,800.50",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 11.5,
+          "fontWeight": 600,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "hero_debt_pill",
+          "type": "rect",
+          "x": 184,
+          "y": 144,
+          "width": 146,
+          "height": 26,
+          "radius": 10,
+          "fill": "$glass_pill_bg"
+        },
+        {
+          "id": "hero_debt_text",
+          "type": "text",
+          "x": 192,
+          "y": 149,
+          "width": 130,
+          "height": 16,
+          "text": "信用负债 -¥6,380.00",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 11.5,
+          "fontWeight": 600,
+          "fill": "$semantic_expense"
+        },
+        {
+          "id": "qt_1",
+          "type": "rect",
+          "x": 16,
+          "y": 194,
+          "width": 159,
+          "height": 56,
+          "radius": 16,
+          "backdropBlur": 14,
+          "fill": "$glass_card_top",
+          "stroke": "$glass_card_stroke",
+          "strokeWidth": 1,
+          "shadow": {
+            "dx": 0,
+            "dy": 4,
+            "blur": 12,
+            "color": "#0F253710"
+          },
+          "code": "bg_frosted_tile"
+        },
+        {
+          "id": "qt_1_ico",
+          "type": "ellipse",
+          "x": 26,
+          "y": 206,
+          "width": 32,
+          "height": 32,
+          "fill": "$accent_teal_soft"
+        },
+        {
+          "id": "qt_1_t",
+          "type": "text",
+          "x": 66,
+          "y": 204,
+          "width": 98,
+          "height": 18,
+          "text": "极速记账",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13.5,
+          "fontWeight": 700,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "qt_1_s",
+          "type": "text",
+          "x": 66,
+          "y": 224,
+          "width": 98,
+          "height": 16,
+          "text": "模板/短信",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 11,
+          "fontWeight": 400,
+          "fill": "$ink_secondary"
+        },
+        {
+          "id": "qt_2",
+          "type": "rect",
+          "x": 185,
+          "y": 194,
+          "width": 159,
+          "height": 56,
+          "radius": 16,
+          "backdropBlur": 14,
+          "fill": "$glass_card_top",
+          "stroke": "$glass_card_stroke",
+          "strokeWidth": 1,
+          "shadow": {
+            "dx": 0,
+            "dy": 4,
+            "blur": 12,
+            "color": "#0F253710"
+          }
+        },
+        {
+          "id": "qt_2_ico",
+          "type": "ellipse",
+          "x": 195,
+          "y": 206,
+          "width": 32,
+          "height": 32,
+          "fill": "$accent_blue_soft"
+        },
+        {
+          "id": "qt_2_t",
+          "type": "text",
+          "x": 235,
+          "y": 204,
+          "width": 98,
+          "height": 18,
+          "text": "账单导入",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13.5,
+          "fontWeight": 700,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "qt_2_s",
+          "type": "text",
+          "x": 235,
+          "y": 224,
+          "width": 98,
+          "height": 16,
+          "text": "微信/支付宝",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 11,
+          "fontWeight": 400,
+          "fill": "$ink_secondary"
+        },
+        {
+          "id": "qt_3",
+          "type": "rect",
+          "x": 16,
+          "y": 258,
+          "width": 159,
+          "height": 56,
+          "radius": 16,
+          "backdropBlur": 14,
+          "fill": "$glass_card_top",
+          "stroke": "$glass_card_stroke",
+          "strokeWidth": 1,
+          "shadow": {
+            "dx": 0,
+            "dy": 4,
+            "blur": 12,
+            "color": "#0F253710"
+          }
+        },
+        {
+          "id": "qt_3_ico",
+          "type": "ellipse",
+          "x": 26,
+          "y": 270,
+          "width": 32,
+          "height": 32,
+          "fill": "$accent_teal_soft"
+        },
+        {
+          "id": "qt_3_t",
+          "type": "text",
+          "x": 66,
+          "y": 268,
+          "width": 98,
+          "height": 18,
+          "text": "健康体检",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13.5,
+          "fontWeight": 700,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "qt_3_s",
+          "type": "text",
+          "x": 66,
+          "y": 288,
+          "width": 98,
+          "height": 16,
+          "text": "预算预警",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 11,
+          "fontWeight": 400,
+          "fill": "$ink_secondary"
+        },
+        {
+          "id": "qt_4",
+          "type": "rect",
+          "x": 185,
+          "y": 258,
+          "width": 159,
+          "height": 56,
+          "radius": 16,
+          "backdropBlur": 14,
+          "fill": "$glass_card_top",
+          "stroke": "$glass_card_stroke",
+          "strokeWidth": 1,
+          "shadow": {
+            "dx": 0,
+            "dy": 4,
+            "blur": 12,
+            "color": "#0F253710"
+          }
+        },
+        {
+          "id": "qt_4_ico",
+          "type": "ellipse",
+          "x": 195,
+          "y": 270,
+          "width": 32,
+          "height": 32,
+          "fill": "$accent_blue_soft"
+        },
+        {
+          "id": "qt_4_t",
+          "type": "text",
+          "x": 235,
+          "y": 268,
+          "width": 98,
+          "height": 18,
+          "text": "局域网同步",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13.5,
+          "fontWeight": 700,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "qt_4_s",
+          "type": "text",
+          "x": 235,
+          "y": 288,
+          "width": 98,
+          "height": 16,
+          "text": "免云直连",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 11,
+          "fontWeight": 400,
+          "fill": "$ink_secondary"
+        },
+        {
+          "id": "accounts_card",
+          "type": "rect",
+          "x": 16,
+          "y": 326,
+          "width": 328,
+          "height": 238,
+          "radius": 20,
+          "backdropBlur": 18,
+          "fillGradient": {
+            "type": "linear",
+            "angle": 175,
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": "$glass_card_top"
+              },
+              {
+                "offset": 1.0,
+                "color": "$glass_card_bottom"
+              }
+            ]
+          },
+          "stroke": "$glass_card_stroke",
+          "strokeWidth": 1.2,
+          "shadow": {
+            "dx": 0,
+            "dy": 8,
+            "blur": 20,
+            "color": "#0F253714"
+          }
+        },
+        {
+          "id": "acc_g1_l",
+          "type": "text",
+          "x": 32,
+          "y": 340,
+          "width": 150,
+          "height": 20,
+          "text": "活期与现金",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 14,
+          "fontWeight": 700,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "acc_g1_r",
+          "type": "text",
+          "x": 208,
+          "y": 340,
+          "width": 120,
+          "height": 20,
+          "text": "¥126,300.50",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 14,
+          "fontWeight": 700,
+          "align": "right",
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "acc_r1_l",
+          "type": "text",
+          "x": 44,
+          "y": 370,
+          "width": 150,
+          "height": 18,
+          "text": "招商银行储蓄卡",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13,
+          "fontWeight": 400,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "acc_r1_r",
+          "type": "text",
+          "x": 218,
+          "y": 370,
+          "width": 110,
+          "height": 18,
+          "text": "¥98,520.00",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13,
+          "fontWeight": 600,
+          "align": "right",
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "acc_r2_l",
+          "type": "text",
+          "x": 44,
+          "y": 400,
+          "width": 150,
+          "height": 18,
+          "text": "微信零钱",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13,
+          "fontWeight": 400,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "acc_r2_r",
+          "type": "text",
+          "x": 218,
+          "y": 400,
+          "width": 110,
+          "height": 18,
+          "text": "¥16,480.50",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13,
+          "fontWeight": 600,
+          "align": "right",
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "acc_g2_l",
+          "type": "text",
+          "x": 32,
+          "y": 438,
+          "width": 120,
+          "height": 20,
+          "text": "信用卡",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 14,
+          "fontWeight": 700,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "acc_g2_r",
+          "type": "text",
+          "x": 208,
+          "y": 438,
+          "width": 120,
+          "height": 20,
+          "text": "-¥6,380.00",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 14,
+          "fontWeight": 700,
+          "align": "right",
+          "fill": "$semantic_expense"
+        },
+        {
+          "id": "acc_r3_l",
+          "type": "text",
+          "x": 44,
+          "y": 468,
+          "width": 124,
+          "height": 18,
+          "text": "招行信用卡",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13,
+          "fontWeight": 400,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "acc_r3_badge",
+          "type": "rect",
+          "x": 146,
+          "y": 467,
+          "width": 70,
+          "height": 20,
+          "radius": 10,
+          "fill": "$glass_pill_bg"
+        },
+        {
+          "id": "acc_r3_badge_t",
+          "type": "text",
+          "x": 148,
+          "y": 470,
+          "width": 66,
+          "height": 14,
+          "text": "18天后还款",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 10,
+          "fontWeight": 500,
+          "align": "center",
+          "fill": "$ink_secondary"
+        },
+        {
+          "id": "acc_r3_r",
+          "type": "text",
+          "x": 224,
+          "y": 468,
+          "width": 104,
+          "height": 18,
+          "text": "-¥4,120.00",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13,
+          "fontWeight": 600,
+          "align": "right",
+          "fill": "$semantic_expense"
+        },
+        {
+          "id": "acc_r4_l",
+          "type": "text",
+          "x": 44,
+          "y": 498,
+          "width": 102,
+          "height": 18,
+          "text": "广发犀利卡",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13,
+          "fontWeight": 400,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "acc_r4_badge",
+          "type": "rect",
+          "x": 146,
+          "y": 497,
+          "width": 70,
+          "height": 20,
+          "radius": 10,
+          "fill": "$accent_teal_soft"
+        },
+        {
+          "id": "acc_r4_badge_t",
+          "type": "text",
+          "x": 148,
+          "y": 500,
+          "width": 66,
+          "height": 14,
+          "text": "免息48天",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 10,
+          "fontWeight": 600,
+          "align": "center",
+          "fill": "$accent_teal"
+        },
+        {
+          "id": "acc_r4_r",
+          "type": "text",
+          "x": 224,
+          "y": 498,
+          "width": 104,
+          "height": 18,
+          "text": "-¥2,260.00",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13,
+          "fontWeight": 600,
+          "align": "right",
+          "fill": "$semantic_expense"
+        },
+        {
+          "id": "acc_g3_l",
+          "type": "text",
+          "x": 32,
+          "y": 532,
+          "width": 160,
+          "height": 20,
+          "text": "定期与理财 (2个账户)",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13.5,
+          "fontWeight": 700,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "acc_g3_r",
+          "type": "text",
+          "x": 218,
+          "y": 532,
+          "width": 110,
+          "height": 20,
+          "text": "¥48,500.00",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13.5,
+          "fontWeight": 700,
+          "align": "right",
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "monthly_card",
+          "type": "rect",
+          "x": 16,
+          "y": 576,
+          "width": 328,
+          "height": 128,
+          "radius": 20,
+          "backdropBlur": 18,
+          "fillGradient": {
+            "type": "linear",
+            "angle": 170,
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": "$glass_card_top"
+              },
+              {
+                "offset": 1.0,
+                "color": "$glass_card_bottom"
+              }
+            ]
+          },
+          "stroke": "$glass_card_stroke",
+          "strokeWidth": 1.2,
+          "shadow": {
+            "dx": 0,
+            "dy": 8,
+            "blur": 20,
+            "color": "#0F253714"
+          }
+        },
+        {
+          "id": "m_title",
+          "type": "text",
+          "x": 32,
+          "y": 590,
+          "width": 180,
+          "height": 20,
+          "text": "2026年12月收支与预算",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 14,
+          "fontWeight": 700,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "m_rate_pill",
+          "type": "rect",
+          "x": 244,
+          "y": 588,
+          "width": 86,
+          "height": 22,
+          "radius": 11,
+          "fill": "$accent_teal_soft"
+        },
+        {
+          "id": "m_rate_text",
+          "type": "text",
+          "x": 248,
+          "y": 591,
+          "width": 78,
+          "height": 16,
+          "text": "结余率 58.6%",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 10.5,
+          "fontWeight": 600,
+          "align": "center",
+          "fill": "$accent_teal"
+        },
+        {
+          "id": "m_inc_l",
+          "type": "text",
+          "x": 32,
+          "y": 620,
+          "width": 124,
+          "height": 18,
+          "text": "本月收入 ¥18,600.00",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 12,
+          "fontWeight": 600,
+          "fill": "$semantic_income"
+        },
+        {
+          "id": "m_inc_track",
+          "type": "rect",
+          "x": 166,
+          "y": 625,
+          "width": 162,
+          "height": 8,
+          "radius": 4,
+          "fill": "#CBD5E166"
+        },
+        {
+          "id": "m_inc_fill",
+          "type": "rect",
+          "x": 166,
+          "y": 625,
+          "width": 116,
+          "height": 8,
+          "radius": 4,
+          "fillGradient": {
+            "type": "linear",
+            "angle": 90,
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": "#10B981"
+              },
+              {
+                "offset": 1.0,
+                "color": "#0D9488"
+              }
+            ]
+          },
+          "code": "progress_income_frosted"
+        },
+        {
+          "id": "m_exp_l",
+          "type": "text",
+          "x": 32,
+          "y": 646,
+          "width": 124,
+          "height": 18,
+          "text": "本月支出 ¥7,702.00",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 12,
+          "fontWeight": 600,
+          "fill": "$semantic_expense"
+        },
+        {
+          "id": "m_exp_track",
+          "type": "rect",
+          "x": 166,
+          "y": 651,
+          "width": 162,
+          "height": 8,
+          "radius": 4,
+          "fill": "#CBD5E166"
+        },
+        {
+          "id": "m_exp_fill",
+          "type": "rect",
+          "x": 166,
+          "y": 651,
+          "width": 78,
+          "height": 8,
+          "radius": 4,
+          "fillGradient": {
+            "type": "linear",
+            "angle": 90,
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": "#F43F5E"
+              },
+              {
+                "offset": 1.0,
+                "color": "#E14D5A"
+              }
+            ]
+          },
+          "code": "progress_expenses_frosted"
+        },
+        {
+          "id": "m_diff",
+          "type": "text",
+          "x": 32,
+          "y": 674,
+          "width": 180,
+          "height": 18,
+          "text": "本月结余 +¥10,898.00",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 12.5,
+          "fontWeight": 700,
+          "fill": "$semantic_income"
+        },
+        {
+          "id": "fab_add",
+          "type": "rect",
+          "x": 244,
+          "y": 668,
+          "width": 100,
+          "height": 42,
+          "radius": 21,
+          "fillGradient": {
+            "type": "linear",
+            "angle": 135,
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": "#14B8A6"
+              },
+              {
+                "offset": 1.0,
+                "color": "#0D9488"
+              }
+            ]
+          },
+          "shadow": {
+            "dx": 0,
+            "dy": 8,
+            "blur": 18,
+            "color": "#0D948855"
+          },
+          "code": "bg_frosted_fab_pill"
+        },
+        {
+          "id": "fab_text",
+          "type": "text",
+          "x": 254,
+          "y": 679,
+          "width": 80,
+          "height": 20,
+          "text": "+ 记一笔",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 14,
+          "fontWeight": 700,
+          "align": "center",
+          "fill": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "id": "home_dark",
+      "name": "首页 · 极光深雾毛玻璃 (夜间态)",
+      "width": 360.0,
+      "height": 740.0,
+      "background": "#0B1922",
+      "unit": "dp",
+      "scale": 1,
+      "state": "dark_frost",
+      "children": [
+        {
+          "id": "bg_mesh_dark",
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 740,
+          "fillGradient": {
+            "type": "linear",
+            "angle": 145,
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": "$bg_dark_top"
+              },
+              {
+                "offset": 0.55,
+                "color": "$bg_dark_mid"
+              },
+              {
+                "offset": 1.0,
+                "color": "$bg_dark_bottom"
+              }
+            ]
+          },
+          "code": "bg_frosted_mint_canvas_dark"
+        },
+        {
+          "id": "dark_title",
+          "type": "text",
+          "x": 48,
+          "y": 26,
+          "width": 184,
+          "height": 28,
+          "text": "资金管理器扩展版",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 18,
+          "fontWeight": 700,
+          "fill": "$ink_dark_primary"
+        },
+        {
+          "id": "dark_hero_card",
+          "type": "rect",
+          "x": 16,
+          "y": 66,
+          "width": 328,
+          "height": 116,
+          "radius": 20,
+          "backdropBlur": 18,
+          "fillGradient": {
+            "type": "linear",
+            "angle": 165,
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": "$glass_dark_top"
+              },
+              {
+                "offset": 1.0,
+                "color": "$glass_dark_bottom"
+              }
+            ]
+          },
+          "stroke": "$glass_dark_stroke",
+          "strokeWidth": 1.2,
+          "code": "bg_frosted_glass_card_dark"
+        },
+        {
+          "id": "dark_hero_lbl",
+          "type": "text",
+          "x": 32,
+          "y": 80,
+          "width": 190,
+          "height": 20,
+          "text": "净资产总计（已对账）",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13,
+          "fontWeight": 600,
+          "fill": "$ink_dark_secondary"
+        },
+        {
+          "id": "dark_hero_amt",
+          "type": "text",
+          "x": 32,
+          "y": 103,
+          "width": 296,
+          "height": 34,
+          "text": "¥168,420.50",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 28,
+          "fontWeight": 700,
+          "fill": "$ink_dark_primary"
+        },
+        {
+          "id": "dark_fab",
+          "type": "rect",
+          "x": 244,
+          "y": 668,
+          "width": 100,
+          "height": 42,
+          "radius": 21,
+          "fill": "$accent_teal_bright"
+        },
+        {
+          "id": "dark_fab_t",
+          "type": "text",
+          "x": 254,
+          "y": 679,
+          "width": 80,
+          "height": 20,
+          "text": "+ 记一笔",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 14,
+          "fontWeight": 700,
+          "align": "center",
+          "fill": "#06211F"
+        }
+      ]
+    },
+    {
+      "id": "overlay_surfaces",
+      "name": "弹窗、溢出菜单与更新提示规范板",
+      "width": 360.0,
+      "height": 640.0,
+      "background": "#C9DCE3",
+      "unit": "dp",
+      "scale": 1,
+      "state": "dialogs_and_popups",
+      "children": [
+        {
+          "id": "dim_scrim",
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 640,
+          "fill": "#0F25378C"
+        },
+        {
+          "id": "popup_menu",
+          "type": "rect",
+          "x": 168,
+          "y": 32,
+          "width": 176,
+          "height": 136,
+          "radius": 16,
+          "fill": "$dialog_surface_light",
+          "stroke": "#FFFFFF",
+          "strokeWidth": 1,
+          "shadow": {
+            "dx": 0,
+            "dy": 10,
+            "blur": 24,
+            "color": "#0F253728"
+          },
+          "code": "bg_frosted_popup_surface"
+        },
+        {
+          "id": "popup_item_1",
+          "type": "text",
+          "x": 184,
+          "y": 48,
+          "width": 144,
+          "height": 22,
+          "text": "浩科扩展中心",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 14,
+          "fontWeight": 600,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "popup_item_2",
+          "type": "text",
+          "x": 184,
+          "y": 86,
+          "width": 144,
+          "height": 22,
+          "text": "检查浩科版更新",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 14,
+          "fontWeight": 500,
+          "fill": "$accent_teal"
+        },
+        {
+          "id": "popup_item_3",
+          "type": "text",
+          "x": 184,
+          "y": 124,
+          "width": 144,
+          "height": 22,
+          "text": "切换主题与设置",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 14,
+          "fontWeight": 500,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "update_dialog",
+          "type": "rect",
+          "x": 28,
+          "y": 224,
+          "width": 304,
+          "height": 220,
+          "radius": 22,
+          "fill": "$dialog_surface_light",
+          "stroke": "#FFFFFF",
+          "strokeWidth": 1.2,
+          "shadow": {
+            "dx": 0,
+            "dy": 16,
+            "blur": 32,
+            "color": "#0F253733"
+          },
+          "code": "bg_frosted_dialog_surface"
+        },
+        {
+          "id": "dlg_title",
+          "type": "text",
+          "x": 48,
+          "y": 246,
+          "width": 264,
+          "height": 24,
+          "text": "发现新版本 5.6.2-haoke.1",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 17,
+          "fontWeight": 700,
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "dlg_body",
+          "type": "text",
+          "x": 48,
+          "y": 280,
+          "width": 264,
+          "height": 76,
+          "text": "已通过 Ed25519 官方签名校验。新增冰雾拟态毛玻璃界面与 8 项本地离线增强能力。",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13.5,
+          "fontWeight": 400,
+          "fill": "$ink_secondary"
+        },
+        {
+          "id": "dlg_btn_sec",
+          "type": "rect",
+          "x": 48,
+          "y": 382,
+          "width": 116,
+          "height": 40,
+          "radius": 20,
+          "fill": "$glass_pill_bg"
+        },
+        {
+          "id": "dlg_btn_sec_t",
+          "type": "text",
+          "x": 54,
+          "y": 392,
+          "width": 104,
+          "height": 20,
+          "text": "稍后提醒",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13.5,
+          "fontWeight": 600,
+          "align": "center",
+          "fill": "$ink_primary"
+        },
+        {
+          "id": "dlg_btn_pri",
+          "type": "rect",
+          "x": 176,
+          "y": 382,
+          "width": 136,
+          "height": 40,
+          "radius": 20,
+          "fill": "$accent_teal"
+        },
+        {
+          "id": "dlg_btn_pri_t",
+          "type": "text",
+          "x": 182,
+          "y": 392,
+          "width": 124,
+          "height": 20,
+          "text": "前往浩科下载",
+          "fontFamily": "Noto Sans SC",
+          "fontSize": 13.5,
+          "fontWeight": 700,
+          "align": "center",
+          "fill": "#FFFFFF"
+        }
+      ]
+    }
+  ]
+}

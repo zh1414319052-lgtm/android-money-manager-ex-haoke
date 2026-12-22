@@ -133,18 +133,20 @@ public class UIHelper {
 
     public int getPrimaryTextColor() {
         return isUsingDarkTheme()
-            ? ContextCompat.getColor(getContext(), android.R.color.primary_text_dark)
-            : ContextCompat.getColor(getContext(), android.R.color.primary_text_light);
+            ? ContextCompat.getColor(getContext(), R.color.haoke_c_ink_primary_dark)
+            : ContextCompat.getColor(getContext(), R.color.haoke_c_ink_primary_light);
     }
 
     public int getSecondaryTextColor() {
         return isUsingDarkTheme()
-                ? ContextCompat.getColor(getContext(), android.R.color.secondary_text_dark)
-                : ContextCompat.getColor(getContext(), android.R.color.secondary_text_light);
+                ? ContextCompat.getColor(getContext(), R.color.haoke_c_ink_secondary_dark)
+                : ContextCompat.getColor(getContext(), R.color.haoke_c_ink_secondary_light);
     }
 
     public int getToolbarItemColor() {
-        return ContextCompat.getColor(getContext(), R.color.material_white);
+        return isUsingDarkTheme()
+                ? ContextCompat.getColor(getContext(), R.color.haoke_c_ink_primary_dark)
+                : ContextCompat.getColor(getContext(), R.color.haoke_c_ink_primary_light);
     }
 
     public int getToolbarIconSize() {

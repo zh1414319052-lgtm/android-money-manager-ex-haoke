@@ -16,7 +16,7 @@
   -->
 
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">MoneyManagerEx</string>
+    <string name="app_name">Money Manager Ex</string>
     <!-- application -->
     <string name="application_name">Money Manager Ex</string>
     <string name="application_definition">A simple and easy-to-use application to manage personal finances, bank accounts, family budget, and so on.</string>
@@ -1017,4 +1017,8 @@
     <string name="pocketbase_email_hint">Email</string>
     <string name="pocketbase_password_hint">Password</string>
     <string name="pocketbase_connect_and_sync_btn">Connect and Sync</string>
+    <!-- Haoke Community Edition -->
+    <string name="haoke_edition_note">Community-enhanced build based on Money Manager Ex (GNU GPL v3)</string>
+    <string name="haoke_tools_site">Haoke Tools (https://haoke.org)</string>
+    <string name="haoke_toolbox_title">Haoke Toolbox</string>
 </resources>

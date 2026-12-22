@@ -52,6 +52,11 @@ public class SingleAccountWidgetConfigureActivity
     }
 
     @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(com.money.manager.ex.core.HaokeLocaleHelper.wrap(newBase));
+    }
+
+    @Override
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
 

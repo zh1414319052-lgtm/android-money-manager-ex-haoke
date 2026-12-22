@@ -1,86 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  ~ Copyright (C) 2012-2018 The Android Money Manager Ex Project Team
-  ~
-  ~ This program is free software; you can redistribute it and/or
-  ~ modify it under the terms of the GNU General Public License
-  ~ as published by the Free Software Foundation; either version 3
-  ~ of the License, or (at your option) any later version.
-  ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
-  -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/haokeAccountRowRoot"
     android:layout_width="match_parent"
-    android:layout_height="?attr/listPreferredItemHeightSmall"
-              android:minHeight="?attr/listPreferredItemHeightSmall"
-    android:baselineAligned="false"
-    android:orientation="horizontal"
-    android:paddingRight="6dp"
-    android:paddingEnd="6dp" >
+    android:layout_height="wrap_content"
+    android:minHeight="48dp"
+    android:orientation="vertical">
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:id="@+id/haokeAccountRowCardSlice"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_vertical"
-        android:layout_weight="1"
-        android:orientation="horizontal">
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:minHeight="48dp"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
 
         <ImageView
             android:id="@+id/imageViewAccountType"
-            android:layout_width="wrap_content"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:scaleType="centerInside"
+            app:srcCompat="@drawable/ic_money_safe"
+            android:contentDescription="@null" />
+
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            app:srcCompat="@drawable/ic_money_safe" />
-
-        <com.money.manager.ex.view.RobotoTextView
-            android:id="@+id/textViewItemAccountName"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:layout_marginLeft="5dp"
-            android:layout_marginRight="5dp"
-            android:text="@string/account_name"
-            android:layout_marginEnd="5dp"
-            android:layout_marginStart="5dp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
-
-        <com.money.manager.ex.view.RobotoTextView
-            android:id="@+id/textViewItemAccountTotal"
-            android:text="@string/amount"
-            android:layout_width="wrap_content"
-            android:layout_height="0dp"
-            android:gravity="center_vertical"
-            android:layout_gravity="center_vertical|end"
-            android:layout_marginLeft="5dp"
-            android:layout_marginRight="5dp"
-            android:textStyle="bold"
             android:layout_weight="1"
-            android:layout_marginEnd="5dp"
-            android:layout_marginStart="5dp" />
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <com.money.manager.ex.view.RobotoTextView
-            android:id="@+id/textViewItemAccountTotalReconciled"
-            android:text="@string/amount"
+            <com.money.manager.ex.view.RobotoTextView
+                android:id="@+id/textViewItemAccountName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="@string/account_name"
+                android:textSize="14sp"
+                android:textColor="?attr/haokeInkPrimary" />
+
+            <TextView
+                android:id="@+id/textViewCreditBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:maxLines="1"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:textSize="10.5sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:layout_marginLeft="5dp"
-            android:layout_marginRight="5dp"
-            android:layout_weight="0"
-            android:textSize="@dimen/mmx_text_view_size_micro"
-            android:layout_marginEnd="5dp"
-            android:layout_marginStart="5dp" />
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <com.money.manager.ex.view.RobotoTextView
+                android:id="@+id/textViewItemAccountTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:gravity="end"
+                android:text="@string/amount"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="?attr/haokeInkPrimary" />
+
+            <com.money.manager.ex.view.RobotoTextView
+                android:id="@+id/textViewItemAccountTotalReconciled"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:fontFeatureSettings="tnum"
+                android:text="@string/amount"
+                android:textSize="11sp"
+                android:textColor="?attr/haokeInkSecondary" />
+        </LinearLayout>
     </LinearLayout>
+
+    <View
+        android:id="@+id/haokeAccountRowDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:background="?attr/haokeDividerColor" />
 
 </LinearLayout>

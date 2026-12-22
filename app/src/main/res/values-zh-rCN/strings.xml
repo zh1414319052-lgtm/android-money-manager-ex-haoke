@@ -16,9 +16,9 @@
   ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">MoneyManagerEx</string>
+    <string name="app_name">资金管理器扩展版</string>
     <!-- application -->
-    <string name="application_name">Money Manager Ex</string>
+    <string name="application_name">资金管理器扩展版</string>
     <string name="application_definition">一个简单易用的应用程序，它主要是用来管理个人财务、银行帐户以及家庭预算。</string>
     <string name="application_credits">Android 平台上的 MoneyManagerEx 使用 ActionBarSherlock 库</string>
     <string name="application_license">开放源代码许可</string>
@@ -884,4 +884,30 @@
     <string name="hide_balances">隐藏余额</string>
     <string name="pref_hide_balances_title">默认隐藏余额</string>
     <string name="pref_hide_balances_summary">默认在主屏幕上显示/隐藏账户余额。</string>
+    <!-- 补齐 5.5/5.6 简体中文文案 -->
+    <string name="time">时间</string>
+    <string name="title_use_time_in_transaction">在交易中使用时间</string>
+    <string name="summary_use_time_in_transaction">创建和编辑交易时同时记录时间</string>
+    <string name="changelog_2003">新版本 5.6\n- 现已支持通过 PocketBase 进行云同步\n- 可前往 moneymanagerex.org/mmex-sync 了解自建同步服务配置</string>
+    <string name="changelog_1119">新版本 5.5\n- 已停用的交易对象默认隐藏并在新建交易时不可选，可在交易对象设置中重新显示并启用。\n- 新增交易时间支持，可在行为设置中开启。</string>
+    <string name="confirm_cloud_import_title">清空本地数据并从云端重新加载？</string>
+    <string name="confirm_cloud_import_message">警告：此操作将清除您当前的配置，并打开初始化设置向导以连接云端。是否继续？</string>
+    <string name="checking_session">正在检查会话…</string>
+    <string name="session_restored_initializing_database">会话已恢复，正在初始化数据库…</string>
+    <string name="authenticating">正在验证身份…</string>
+    <string name="authentication_successful_initializing_database">身份验证成功，正在初始化数据库…</string>
+    <string name="performing_initial_pull_this_may_take_a_while">正在执行首次数据拉取（可能需要一点时间）…</string>
+    <string name="database_alias">数据库别名</string>
+    <string name="confirm_overwrite_title">数据库已存在</string>
+    <string name="confirm_overwrite_message">本地已存在名为“%1$s”的数据库。是否删除该文件并从云端重新加载？</string>
+    <string name="pocketbase_more_info_button">了解更多关于 mmex-sync 服务器</string>
+    <string name="pocketbase_sync_setup_title">PocketBase 同步设置</string>
+    <string name="pocketbase_server_url_hint">服务器地址</string>
+    <string name="pocketbase_email_hint">电子邮箱</string>
+    <string name="pocketbase_password_hint">密码</string>
+    <string name="pocketbase_connect_and_sync_btn">连接并同步</string>
+    <!-- 浩科社区优化版 -->
+    <string name="haoke_edition_note">基于 Money Manager Ex 开源项目（GNU GPL v3）的社区体验优化版本</string>
+    <string name="haoke_tools_site">浩科工具站（https://haoke.org）</string>
+    <string name="haoke_toolbox_title">浩科扩展中心</string>
 </resources>

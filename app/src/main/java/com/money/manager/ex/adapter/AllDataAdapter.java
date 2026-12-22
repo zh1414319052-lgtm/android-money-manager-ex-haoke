@@ -80,6 +80,12 @@ public class AllDataAdapter
     private boolean mShowAccountName = false;
     private boolean mShowBalanceAmount = false;
     private final Context mContext;
+    private final CurrencyService mCurrencyService;
+    private final CategoryRepository mCategoryRepository;
+    private final InfoService mInfoService;
+    private final HashMap<Long, Boolean> mCategoryActiveCache = new HashMap<>();
+    private Locale mCachedLocale;
+    private MmxDateTimeUtils mCachedDateUtils;
     private HashMap<Long, Money> balances;
     private final ArrayList<TextView> requestingBalanceUpdate;
 
@@ -91,10 +97,29 @@ public class AllDataAdapter
         mCheckedPosition = new SparseBooleanArray();
         mTypeCursor = typeCursor;
         mContext = context;
+        mCurrencyService = new CurrencyService(context);
+        mCategoryRepository = new CategoryRepository(context);
+        mInfoService = new InfoService(context);
 
         this.requestingBalanceUpdate = new ArrayList<>();
 
         setFieldFromTypeCursor();
+    }
+
+    @Override
+    public Cursor swapCursor(Cursor newCursor) {
+        mCategoryActiveCache.clear();
+        mHeadersAccountIndex.clear();
+        return super.swapCursor(newCursor);
+    }
+
+    private MmxDateTimeUtils getDateUtils() {
+        Locale locale = MmexApplication.getApp().getAppLocale();
+        if (mCachedDateUtils == null || !locale.equals(mCachedLocale)) {
+            mCachedLocale = locale;
+            mCachedDateUtils = new MmxDateTimeUtils(locale);
+        }
+        return mCachedDateUtils;
     }
 
     // source type: AllData or RecurringTransaction
@@ -160,8 +185,7 @@ public class AllDataAdapter
 
         String dateString = cursor.getString(cursor.getColumnIndexOrThrow(DATE));
         if (!TextUtils.isEmpty(dateString)) {
-            Locale locale = MmexApplication.getApp().getAppLocale();
-            MmxDateTimeUtils dateUtils = new MmxDateTimeUtils(locale);
+            MmxDateTimeUtils dateUtils = getDateUtils();
 
             Date dateTime = new MmxDate(dateString).toDate();
 
@@ -203,7 +227,7 @@ public class AllDataAdapter
             setCurrencyId(cursor.getLong(cursor.getColumnIndexOrThrow(CURRENCYID)));
         }
 
-        CurrencyService currencyService = new CurrencyService(mContext);
+        CurrencyService currencyService = mCurrencyService;
         holder.txtAmount.setText(currencyService.getCurrencyFormatted(getCurrencyId(), MoneyFactory.fromDouble(amount)));
 
         // text color amount
@@ -268,12 +292,13 @@ public class AllDataAdapter
                 long categoryId = cursor.getLong(cursor.getColumnIndexOrThrow(CATEGID));
                 boolean isActive = true;
                 if (categoryId != Constants.NOT_SET) {
-                    CategoryRepository categoryRepository = new CategoryRepository(context);
-                    Category category = categoryRepository.load(categoryId);
-                    if (category == null) {
-                        isActive = false;
+                    Boolean cachedActive = mCategoryActiveCache.get(categoryId);
+                    if (cachedActive != null) {
+                        isActive = cachedActive;
                     } else {
-                        isActive = category.getActive();
+                        Category category = mCategoryRepository.load(categoryId);
+                        isActive = category != null && category.getActive();
+                        mCategoryActiveCache.put(categoryId, isActive);
                     }
                 }
                 // Display category/sub-category.
@@ -313,8 +338,7 @@ public class AllDataAdapter
         // color
         int color = cursor.getInt(cursor.getColumnIndexOrThrow(COLOR));
         if (color > 0 ) {
-            InfoService infoService = new InfoService(context);
-            holder.viewColor.setBackgroundColor(infoService.getColorNumberFromInfoKey(color));
+            holder.viewColor.setBackgroundColor(mInfoService.getColorNumberFromInfoKey(color));
             holder.viewColor.setVisibility(View.VISIBLE);
         } else {
             holder.viewColor.setVisibility(View.GONE);
@@ -330,10 +354,15 @@ public class AllDataAdapter
     }
 
     /**
-     * Set checked in position
+     * Set checked in position (Fix PR #3159: delete key when unchecked so deselected rows
+     * never remain in batch actions).
      */
     public void setPositionChecked(int position, boolean checked) {
-        mCheckedPosition.put(position, checked);
+        if (checked) {
+            mCheckedPosition.put(position, true);
+        } else {
+            mCheckedPosition.delete(position);
+        }
     }
 
     /**
@@ -656,9 +685,8 @@ public class AllDataAdapter
         long txId = (long)tag;
         if (!this.balances.containsKey(txId)) return;
 
-        CurrencyService currencyService = new CurrencyService(mContext);
         Money currentBalance = this.balances.get(txId);
-        String balanceFormatted = currencyService.getCurrencyFormatted(getCurrencyId(), currentBalance);
+        String balanceFormatted = mCurrencyService.getCurrencyFormatted(getCurrencyId(), currentBalance);
         textView.setText(balanceFormatted);
         textView.setVisibility(View.VISIBLE);
     }

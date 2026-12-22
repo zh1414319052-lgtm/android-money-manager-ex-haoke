@@ -21,6 +21,7 @@ import timber.log.Timber;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.database.Cursor;
 import android.text.TextUtils;
 import android.widget.TextView;
@@ -35,6 +36,7 @@ import com.mikepenz.google_material_typeface_library.GoogleMaterial;
 import com.mikepenz.iconics.Iconics;
 import com.mikepenz.mmex_icon_font_typeface_library.MMXIconFont;
 import com.money.manager.ex.common.MoneyParcelConverter;
+import com.money.manager.ex.core.HaokeLocaleHelper;
 import com.money.manager.ex.core.InfoKeys;
 import com.money.manager.ex.core.database.DatabaseManager;
 import com.money.manager.ex.core.ioc.DaggerMmxComponent;
@@ -85,9 +87,51 @@ public class MmexApplication
         return appInstance;
     }
 
-    public static Amplitude getAmplitude()
+    public static synchronized Amplitude getAmplitude()
     {
         return mAmplitude;
+    }
+
+    /**
+     * Fix #3117: Only initialize Amplitude when the user explicitly opts in.
+     * When anonymous usage statistics are disabled (default), never instantiate
+     * the SDK or make any network connections.
+     */
+    public static synchronized Amplitude ensureAmplitudeIfOptedIn(Context context)
+    {
+        if (context == null) {
+            return null;
+        }
+        Context appCtx = context.getApplicationContext();
+        boolean sendUsage = new AppSettings(appCtx).getGeneralSettings().getSendUsage();
+        if (!sendUsage) {
+            if (mAmplitude != null) {
+                mAmplitude.getConfiguration().setOptOut(true);
+            }
+            return null;
+        }
+        if (mAmplitude == null) {
+            mAmplitude = AmplitudeKt.Amplitude("0bdd30334ebdaf02862f33d75a242718"
+                    , appCtx
+                    , configuration -> {
+                        configuration.setTrackingOptions(new TrackingOptions());
+                        configuration.setOptOut(false);
+                        return Unit.INSTANCE;
+                    }
+            );
+        } else {
+            mAmplitude.getConfiguration().setOptOut(false);
+        }
+        return mAmplitude;
+    }
+
+    public static synchronized void setAmplitudeOptIn(Context context, boolean optIn)
+    {
+        if (optIn) {
+            ensureAmplitudeIfOptedIn(context);
+        } else if (mAmplitude != null) {
+            mAmplitude.getConfiguration().setOptOut(true);
+        }
     }
 
     public String getPassword() {
@@ -186,14 +230,11 @@ public class MmexApplication
         // Job Manager initialization.
         initializeJobManager();
 
-        mAmplitude = AmplitudeKt.Amplitude("0bdd30334ebdaf02862f33d75a242718"
-                , getApplicationContext()
-                , configuration -> {
-                    configuration.setTrackingOptions(new TrackingOptions());
-                    configuration.setOptOut(!new AppSettings(this).getGeneralSettings().getSendUsage());
-                    return Unit.INSTANCE;
-                }
-        );
+        // Apply strict primary OS language mapping on cold start without persisting auto-detected OS locale.
+        HaokeLocaleHelper.applyToContext(this, new AppSettings(this).getGeneralSettings().getApplicationLanguage());
+
+        // Fix #3117: Never initialize Amplitude SDK or open telemetry connections when opt-in is OFF (default).
+        ensureAmplitudeIfOptedIn(this);
     }
 
     /**
@@ -225,13 +266,13 @@ public class MmexApplication
 
     @Override
     public void attachBaseContext(Context base) {
-        super.attachBaseContext(base);
-//        super.attachBaseContext(IconicsContextWrapper.wrap(base));
+        super.attachBaseContext(HaokeLocaleHelper.wrap(base));
+    }
 
-        // Trying to mitigate issues on some 4.2.2 devices
-        // https://code.google.com/p/android/issues/detail?id=78377
-        // ref: https://developer.android.com/tools/building/multidex.html
-//        MultiDex.install(this);
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        HaokeLocaleHelper.applyToContext(this, new AppSettings(this).getGeneralSettings().getApplicationLanguage());
     }
 
     // dynamic
@@ -277,36 +318,7 @@ public class MmexApplication
     }
 
     public Locale getAppLocale() {
-        Locale locale = null;
-        Context context = getApplicationContext();
-
-        String language = new AppSettings(context).getGeneralSettings().getApplicationLanguage();
-
-        if(!TextUtils.isEmpty(language)) {
-            try {
-//                locale = new Locale(language);
-                String[] langpart = language.split("_");
-                if (langpart.length == 3)
-                    locale = new Locale(langpart[0], langpart[1], langpart[2]);
-                else if (langpart.length == 2)
-                    locale = new Locale(langpart[0], langpart[1]);
-                else
-                    locale = new Locale(langpart[0]);
-            } catch (Exception e) {
-                Timber.e(e, "parsing locale: %s", language);
-            }
-        }
-
-        // in case the above failed
-        if (locale == null) {
-            // use the default locale.
-            locale = context.getResources().getConfiguration().getLocales().get(0);
-        }
-        if (locale == null) {
-            locale = Locale.getDefault();
-        }
-
-        return locale;
+        return HaokeLocaleHelper.resolveEffectiveLocale(getApplicationContext());
     }
 
     public boolean setUserName(String userName) {

@@ -76,20 +76,47 @@ public abstract class BaseListFragment
 
         if (isFabAutoToggleEnabled()) {
             getListView().setOnScrollListener(new AbsListView.OnScrollListener() {
-                private boolean isFabVisible = true;
+                private int lastFirstVisibleItem = 0;
+                private int lastTop = 0;
+                private boolean isFabShown = true;
+
+                private void updateFab(boolean show) {
+                    if (mFloatingActionButton == null || isFabShown == show) {
+                        return;
+                    }
+                    isFabShown = show;
+                    if (show) {
+                        mFloatingActionButton.show();
+                    } else {
+                        mFloatingActionButton.hide();
+                    }
+                }
 
                 @Override
                 public void onScrollStateChanged(AbsListView view, int scrollState) {
+                    // Fix #2846: restore the "+" button once scrolling stops so users never lose it.
+                    if (scrollState == SCROLL_STATE_IDLE) {
+                        updateFab(true);
+                    }
                 }
 
                 @Override
                 public void onScroll(AbsListView view, int firstVisibleItem, int visibleItemCount, int totalItemCount) {
-                    if (firstVisibleItem > 0 && isFabVisible) {
-                        isFabVisible = false;
-                    } else if (firstVisibleItem == 0 && !isFabVisible) {
-                        isFabVisible = true;
+                    View firstChild = view.getChildAt(0);
+                    int top = firstChild != null ? firstChild.getTop() : 0;
+
+                    if (firstVisibleItem == 0 && top >= 0) {
+                        updateFab(true);
+                    } else if (firstVisibleItem > lastFirstVisibleItem || (firstVisibleItem == lastFirstVisibleItem && top < lastTop - 16)) {
+                        // Scrolling down: gently hide FAB while actively scrolling
+                        updateFab(false);
+                    } else if (firstVisibleItem < lastFirstVisibleItem || (firstVisibleItem == lastFirstVisibleItem && top > lastTop + 16)) {
+                        // Scrolling up: immediately restore FAB
+                        updateFab(true);
                     }
-                    setFabVisible(isFabVisible);
+
+                    lastFirstVisibleItem = firstVisibleItem;
+                    lastTop = top;
                 }
             });
         } else {

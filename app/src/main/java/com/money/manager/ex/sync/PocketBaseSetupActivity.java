@@ -63,6 +63,11 @@ public class PocketBaseSetupActivity extends AppCompatActivity {
     Lazy<RecentDatabasesProvider> mDatabasesLazy;
 
     @Override
+    protected void attachBaseContext(android.content.Context newBase) {
+        super.attachBaseContext(com.money.manager.ex.core.HaokeLocaleHelper.wrap(newBase));
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
 
         EdgeToEdge.enable(this);

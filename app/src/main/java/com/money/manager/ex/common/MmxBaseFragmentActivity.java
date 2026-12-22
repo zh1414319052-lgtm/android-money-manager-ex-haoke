@@ -17,9 +17,14 @@
 package com.money.manager.ex.common;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
+import android.content.res.Configuration;
+import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.Window;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.OnBackPressedDispatcher;
@@ -29,7 +34,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
@@ -40,6 +47,7 @@ import android.view.ViewGroup;
 
 import com.money.manager.ex.R;
 import com.money.manager.ex.core.Core;
+import com.money.manager.ex.core.HaokeLocaleHelper;
 import com.money.manager.ex.core.UIHelper;
 import com.money.manager.ex.crashreport.CrashReporter;
 import com.money.manager.ex.log.ErrorRaisedEvent;
@@ -85,6 +93,18 @@ public abstract class MmxBaseFragmentActivity
     }
 
     @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(HaokeLocaleHelper.wrap(newBase));
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        AppSettings settings = new AppSettings(this);
+        HaokeLocaleHelper.applyToContext(this, settings.getGeneralSettings().getApplicationLanguage());
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         new CrashReporter(this);
 
@@ -104,6 +124,8 @@ public abstract class MmxBaseFragmentActivity
         this.compositeSubscription = new CompositeSubscription();
 
         super.onCreate(savedInstanceState);
+
+        applyFrostedEdgeToEdge();
 
         if (savedInstanceState != null && savedInstanceState.containsKey(KEY_ACTIVITY_RESULT_REQUEST_CODE)) {
             activityResultRequestCode = savedInstanceState.getInt(KEY_ACTIVITY_RESULT_REQUEST_CODE);
@@ -181,12 +203,24 @@ public abstract class MmxBaseFragmentActivity
             setSupportActionBar(mToolbar);
 
             // Handle system insets for the Toolbar to support Edge-to-Edge on Android 15+
+            final int origTop = mToolbar.getPaddingTop();
             ViewCompat.setOnApplyWindowInsetsListener(mToolbar, (v, windowInsets) -> {
                 Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
 
                 // Apply the top inset as padding to the Toolbar so it sits below the status bar
-                v.setPadding(v.getPaddingLeft(), insets.top, v.getPaddingRight(), v.getPaddingBottom());
+                v.setPadding(v.getPaddingLeft(), origTop + insets.top, v.getPaddingRight(), v.getPaddingBottom());
 
+                return windowInsets;
+            });
+        }
+
+        // Also pad navigation drawer header below the status bar when present
+        View drawerHeader = findViewById(R.id.haokeDrawerHeader);
+        if (drawerHeader != null) {
+            final int headerTop = drawerHeader.getPaddingTop();
+            ViewCompat.setOnApplyWindowInsetsListener(drawerHeader, (v, windowInsets) -> {
+                Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(v.getPaddingLeft(), headerTop + insets.top, v.getPaddingRight(), v.getPaddingBottom());
                 return windowInsets;
             });
         }
@@ -363,6 +397,29 @@ public abstract class MmxBaseFragmentActivity
             this.setTheme(uiHelper.getThemeId());
         } catch (Exception e) {
             Timber.e(e, "setting theme");
+        }
+    }
+
+    private void applyFrostedEdgeToEdge() {
+        try {
+            Window window = getWindow();
+            if (window == null) return;
+            WindowCompat.setDecorFitsSystemWindows(window, false);
+            window.setStatusBarColor(Color.TRANSPARENT);
+            window.setNavigationBarColor(Color.TRANSPARENT);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                window.setNavigationBarContrastEnforced(false);
+                window.setStatusBarContrastEnforced(false);
+            }
+            boolean isDark = new UIHelper(this).isUsingDarkTheme();
+            WindowInsetsControllerCompat controller =
+                    WindowCompat.getInsetsController(window, window.getDecorView());
+            if (controller != null) {
+                controller.setAppearanceLightStatusBars(!isDark);
+                controller.setAppearanceLightNavigationBars(!isDark);
+            }
+        } catch (Exception e) {
+            Timber.w(e, "applying frosted edge-to-edge bars");
         }
     }
 

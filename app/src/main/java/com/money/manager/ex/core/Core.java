@@ -316,31 +316,7 @@ public class Core {
     }
 
     private void setAppLocale_Internal(String languageToLoad) {
-        Locale locale;
-
-        if (!TextUtils.isEmpty(languageToLoad)) {
-            String[] languages = languageToLoad.split("_");
-            if (languages.length == 1) {
-                locale = new Locale(languages[0]);
-            } else {
-                locale = new Locale(languages[0], languages[1]);
-            }
-//            locale = new Locale(languageToLoad);
-//                locale = Locale.forLanguageTag(languageToLoad);
-        } else {
-            locale = Locale.getDefault();
-        }
-        // http://developer.android.com/reference/java/util/Locale.html#setDefault%28java.util.Locale%29
-//            Locale.setDefault(locale);
-
-        // change locale of the configuration
-        Resources resources = getContext().getResources();
-        Configuration config = resources.getConfiguration();
-
-        config.setLocale(locale);
-
-        // set new locale
-        resources.updateConfiguration(config, resources.getDisplayMetrics());
+        HaokeLocaleHelper.applyToContext(getContext(), languageToLoad);
     }
 
 

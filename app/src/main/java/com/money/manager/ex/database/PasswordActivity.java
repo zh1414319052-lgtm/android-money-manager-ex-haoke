@@ -17,6 +17,7 @@
 
 package com.money.manager.ex.database;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
@@ -26,6 +27,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.money.manager.ex.MmexApplication;
 import com.money.manager.ex.R;
+import com.money.manager.ex.core.HaokeLocaleHelper;
 import com.money.manager.ex.home.MainActivity;
 
 public class PasswordActivity
@@ -34,6 +36,11 @@ public class PasswordActivity
     public static final String EXTRA_PASSWORD = "password";
 
     private String dbPath;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(HaokeLocaleHelper.wrap(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

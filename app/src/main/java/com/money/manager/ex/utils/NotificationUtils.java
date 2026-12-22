@@ -24,10 +24,6 @@ import android.graphics.Color;
 
 import com.money.manager.ex.R;
 
-import java.lang.reflect.Field;
-
-import timber.log.Timber;
-
 /**
  * Assisting the creation of notifications on and after Android 8.
  */
@@ -42,51 +38,56 @@ public class NotificationUtils {
     public static final String CHANNEL_ID_CONFLICT = "notification_channel_fileoperation_conflict";
     public static final String CHANNEL_ID_SYNC_IN_PROCESS = "notification_channel_syncing";
 
-    public static void createNotificationChannel(Context context, String channelId) {
+    private static int resolveChannelNameRes(String channelId) {
+        if (CHANNEL_ID_RECURRING.equals(channelId)) {
+            return R.string.notification_channel_recurring;
+        } else if (CHANNEL_ID_REMOTEFILE.equals(channelId)) {
+            return R.string.notification_channel_remotefile;
+        } else if (CHANNEL_ID_DOWNLOADING.equals(channelId)) {
+            return R.string.notification_channel_fileoperation_downloadin;
+        } else if (CHANNEL_ID_UPLOADING.equals(channelId)) {
+            return R.string.notification_channel_fileoperation_uploadin;
+        } else if (CHANNEL_ID_UPLOAD_COMPLETE.equals(channelId)) {
+            return R.string.notification_channel_fileoperation_complete;
+        } else if (CHANNEL_ID_CONFLICT.equals(channelId)) {
+            return R.string.notification_channel_fileoperation_conflict;
+        } else if (CHANNEL_ID_SYNC_IN_PROCESS.equals(channelId)) {
+            return R.string.notification_channel_syncing;
+        }
+        return 0;
+    }
 
-//            CharSequence channelName = NOTIFICATION_CHANNEL_NAME;
-        //int importance = NotificationManager.IMPORTANCE_LOW;
+    private static int resolveChannelDescRes(String channelId) {
+        if (CHANNEL_ID_RECURRING.equals(channelId)) {
+            return R.string.notification_channel_recurring__description;
+        } else if (CHANNEL_ID_REMOTEFILE.equals(channelId)) {
+            return R.string.notification_channel_remotefile__description;
+        } else if (CHANNEL_ID_SYNC_IN_PROCESS.equals(channelId)) {
+            return R.string.notification_channel_syncing__description;
+        }
+        return 0;
+    }
+
+    public static void createNotificationChannel(Context context, String channelId) {
+        if (context == null || channelId == null) {
+            return;
+        }
+
         int importance = NotificationManager.IMPORTANCE_DEFAULT;
         if (channelId.equals(CHANNEL_ID_SYNC_IN_PROCESS)) {
-            importance = NotificationManager.IMPORTANCE_LOW ; // avoid vibrate or beep
+            importance = NotificationManager.IMPORTANCE_LOW; // avoid vibrate or beep
         }
 
-        // Replace channelName with channelId or similar to resolve issue #1244
-        // add language support
-        // String channelName = context.getString(R.string.app_name);
-        // Retrive dynamic cluster for notification
-        String channelName;
-        String channelDesc;
-        Field resourceField;
-        int resourceId;
-        try {
-            //Get the Name
-            resourceField = R.string.class.getDeclaredField(channelId);
-            resourceId = resourceField.getInt(resourceField);
-            channelName = context.getString(resourceId);
-        } catch (Exception e) {
-            Timber.e(e, "Unable to found resourceId: ["+channelId+"]");
-            channelName = channelId;
-        }
-
-        try {
-            resourceField = R.string.class.getDeclaredField(channelId+"__description");
-            resourceId = resourceField.getInt(resourceField);
-            channelDesc = context.getString(resourceId);
-
-        } catch (Exception e) {
-            Timber.e(e, "Unable to found resourceId: ["+channelId+"__description]");
-            channelDesc = channelName;
-        }
+        // Fix #3149: Avoid R.string reflection which breaks under R8 minification in release builds.
+        int nameRes = resolveChannelNameRes(channelId);
+        int descRes = resolveChannelDescRes(channelId);
+        String channelName = nameRes != 0 ? context.getString(nameRes) : channelId;
+        String channelDesc = descRes != 0 ? context.getString(descRes) : channelName;
 
         NotificationChannel channel = new NotificationChannel(
                 channelId, channelName, importance);
 
-        //  Set notification description based on channel & language
-        // channel.setDescription(NOTIFICATION_CHANNEL_NAME);
         channel.setDescription(channelDesc);
-
-        //channel.setSound();
 
         if (importance != NotificationManager.IMPORTANCE_LOW) {
             channel.enableLights(true);
@@ -94,10 +95,10 @@ public class NotificationUtils {
             channel.enableVibration(true);
             channel.setVibrationPattern(new long[]{100, 200, 300, 400, 500, 400, 300, 200, 400});
         }
-        //return channel;
 
         NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-        if ( notificationManager != null )
+        if (notificationManager != null) {
             notificationManager.createNotificationChannel(channel);
+        }
     }
 }

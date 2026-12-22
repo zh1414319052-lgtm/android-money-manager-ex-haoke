@@ -137,6 +137,10 @@
     </group>
 
     <item
+        android:id="@+id/menu_haoke_toolbox"
+        android:orderInCategory="1007"
+        android:title="@string/haoke_toolbox_title"/>
+    <item
         android:id="@+id/menu_settings"
         android:orderInCategory="1008"
         android:title="@string/settings"/>

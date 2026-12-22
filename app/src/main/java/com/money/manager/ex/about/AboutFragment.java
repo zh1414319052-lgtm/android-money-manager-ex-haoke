@@ -44,6 +44,9 @@ import com.money.manager.ex.MmexApplication;
 import com.money.manager.ex.R;
 import com.money.manager.ex.common.MmxBaseFragmentActivity;
 import com.money.manager.ex.core.Core;
+import com.money.manager.ex.haoke.HaokeDataStore;
+import com.money.manager.ex.haoke.HaokeMotionHelper;
+import com.money.manager.ex.haoke.HaokeUpdateManager;
 import com.money.manager.ex.home.DatabaseMetadata;
 import com.money.manager.ex.home.RecentDatabasesProvider;
 
@@ -98,6 +101,38 @@ public class AboutFragment extends Fragment {
         int currentYear = Calendar.getInstance().get(Calendar.YEAR);
         String copyrightString = getString(R.string.application_copyright, currentYear);
         textViewCopyright.setText(copyrightString);
+
+        // Haoke Tools external link (user-clicked external browser only, no tracking parameters)
+        TextView txtHaokeTools = view.findViewById(R.id.textViewHaokeTools);
+        if (txtHaokeTools != null) {
+            text = "<u>" + txtHaokeTools.getText() + "</u>";
+            txtHaokeTools.setText(Html.fromHtml(text, Html.FROM_HTML_MODE_LEGACY));
+            OnClickListenerUrl clickListenerHaoke = new OnClickListenerUrl();
+            clickListenerHaoke.setUrl("https://www.haoke.org/software/9bd01770af47c65b");
+            txtHaokeTools.setOnClickListener(clickListenerHaoke);
+        }
+
+        // Haoke modified corresponding source (GNU GPL v3.0) + font attribution
+        TextView txtHaokeSource = view.findViewById(R.id.textViewHaokeSource);
+        if (txtHaokeSource != null) {
+            String srcLabel = HaokeDataStore.tr(
+                    getActivity(),
+                    "<u>本版对应源码（GNU GPL v3，非官方原版）</u>",
+                    "<u>Modified Source (GNU GPL v3, Unofficial Haoke Edition)</u>"
+            );
+            txtHaokeSource.setText(Html.fromHtml(srcLabel, Html.FROM_HTML_MODE_LEGACY));
+            OnClickListenerUrl clickListenerSource = new OnClickListenerUrl();
+            clickListenerSource.setUrl("https://github.com/zh1414319052-lgtm/android-money-manager-ex-haoke");
+            txtHaokeSource.setOnClickListener(clickListenerSource);
+        }
+
+        // Manual signed client update check button
+        Button btnCheckUpdate = view.findViewById(R.id.buttonHaokeCheckUpdate);
+        if (btnCheckUpdate != null) {
+            btnCheckUpdate.setText(HaokeDataStore.tr(getActivity(), "检查浩科版更新", "Check for Haoke Updates"));
+            HaokeMotionHelper.attachPressScale(btnCheckUpdate, 0.96f);
+            btnCheckUpdate.setOnClickListener(v -> HaokeUpdateManager.checkManually(getActivity()));
+        }
 
         // Send Feedback
         TextView txtFeedback = view.findViewById(R.id.textViewLinkFeedback);
@@ -168,12 +203,16 @@ public class AboutFragment extends Fragment {
         clickListenerTwitter.setUrl("https://twitter.com/MoneyManagerEx");
         ImageView imageViewTwitter = view.findViewById(R.id.imageViewTwitter);
         imageViewTwitter.setOnClickListener(clickListenerTwitter);
-        // GPLv2 license
+        // GNU GPL v3.0 license (matches LICENSE file)
         TextView txtLicense = view.findViewById(R.id.textViewLicense);
-        text = "<u>" + txtLicense.getText() + "</u>";
-        txtLicense.setText(Html.fromHtml(text, Html.FROM_HTML_MODE_LEGACY));
+        String licenseLabel = HaokeDataStore.tr(
+                getActivity(),
+                "GNU GPL v3.0 开源许可证 · 字体：Noto Sans SC (SIL OFL 1.1)",
+                "GNU GPL v3.0 License · Font: Noto Sans SC (SIL OFL 1.1)"
+        );
+        txtLicense.setText(Html.fromHtml("<u>" + licenseLabel + "</u>", Html.FROM_HTML_MODE_LEGACY));
         OnClickListenerUrl clickListenerLicense = new OnClickListenerUrl();
-        clickListenerLicense.setUrl("http://www.gnu.org/licenses/old-licenses/gpl-2.0.html");
+        clickListenerLicense.setUrl("https://www.gnu.org/licenses/gpl-3.0.html");
         txtLicense.setOnClickListener(clickListenerLicense);
         // logcat
         TextView txtLogcat = view.findViewById(R.id.textViewLogcat);

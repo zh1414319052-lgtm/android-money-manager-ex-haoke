@@ -42,26 +42,50 @@
         <item name="colorPrimary">@color/md_primary</item>
         <item name="colorPrimaryLight">@color/md_primary_light</item>
         <item name="colorAccent">@color/md_accent</item>
-        <!-- text -->
-        <!--<item name="textColor">@color/material_white</item>-->
-        <!--<item name="android:textColorPrimary">@color/material_grey_900</item>-->
-        <!--<item name="android:textColorSecondary">@color/material_grey_600</item>-->
-        <item name="dividerColor">@color/material_grey_400</item>
+        <!-- text & dividers -->
+        <item name="android:textColorPrimary">@color/haoke_c_ink_primary_light</item>
+        <item name="android:textColorSecondary">@color/haoke_c_ink_secondary_light</item>
+        <item name="dividerColor">@color/haoke_c_divider_light</item>
 
-        <!--<item name="preferenceTheme">@style/PreferenceThemeOverlay</item>-->
+        <!-- Edge-to-Edge & Full-Bleed Frosted Mint Backdrop -->
+        <item name="android:windowBackground">@drawable/bg_haoke_canvas_light</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+
+        <!-- Popups, Overflow Menus & AlertDialogs -->
         <item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Material</item>
-        <!-- Toolbar -->
-        <item name="toolbarAppPopupTheme">@style/ThemeOverlay.AppCompat.Light</item>
+        <item name="toolbarAppPopupTheme">@style/HaokePopupOverlay.Light</item>
+        <item name="popupMenuStyle">@style/HaokePopupMenu.Light</item>
+        <item name="actionOverflowMenuStyle">@style/HaokePopupMenu.Light</item>
+        <item name="alertDialogTheme">@style/HaokeAlertDialog.Light</item>
+        <item name="android:alertDialogTheme">@style/HaokeAlertDialog.Light</item>
+
+        <!-- Haoke Style C Surface Tokens -->
+        <item name="haokeWindowBackdrop">@drawable/bg_haoke_canvas_light</item>
+        <item name="haokeGlassCardBg">@drawable/bg_haoke_glass_card_light</item>
+        <item name="haokeGlassTileBg">@drawable/bg_haoke_glass_tile_light</item>
+        <item name="haokeGlassPillBg">@drawable/bg_haoke_sub_pill_light</item>
+        <item name="haokeAccentPillBg">@drawable/bg_haoke_mint_pill_light</item>
+        <item name="haokeIconMintBg">@drawable/bg_haoke_icon_mint_light</item>
+        <item name="haokeIconBlueBg">@drawable/bg_haoke_icon_blue_light</item>
+        <item name="haokeDrawerHeaderBg">@drawable/bg_haoke_drawer_header_light</item>
+        <item name="haokeToolbarOverlay">@style/HaokeToolbarOverlay.Light</item>
+        <item name="haokeInkPrimary">@color/haoke_c_ink_primary_light</item>
+        <item name="haokeInkSecondary">@color/haoke_c_ink_secondary_light</item>
+        <item name="haokeIncomeColor">@color/haoke_c_income_light</item>
+        <item name="haokeExpenseColor">@color/haoke_c_expense_light</item>
+        <item name="haokeAccentColor">@color/haoke_c_accent_teal</item>
+        <item name="haokeDividerColor">@color/haoke_c_divider_light</item>
 
         <!-- Colors -->
         <item name="theme_background_color">@android:color/transparent</item>
-        <item name="theme_drawer_background_color">@color/holo_light_darkaction_money_background</item>
-        <item name="cardViewBackgroundColor">@android:color/white</item>
-        <item name="holo_blue_color_theme">@color/holo_blue_dark</item>
-        <item name="holo_green_color_theme">@color/holo_green_dark</item>
-        <item name="holo_red_color_theme">@color/holo_red_dark</item>
+        <item name="theme_drawer_background_color">@color/haoke_c_drawer_light</item>
+        <item name="cardViewBackgroundColor">@color/haoke_c_glass_card_top</item>
+        <item name="holo_blue_color_theme">@color/haoke_c_accent_blue_ink</item>
+        <item name="holo_green_color_theme">@color/haoke_c_income_light</item>
+        <item name="holo_red_color_theme">@color/haoke_c_expense_light</item>
         <item name="row_dark_theme">@android:color/transparent</item>
-        <item name="row_light_theme">@color/holo_light_row_light</item>
+        <item name="row_light_theme">@color/haoke_c_glass_pill_bg</item>
 
         <!-- buttons -->
         <item name="button_background_inactive">@color/button_background_inactive_light</item>

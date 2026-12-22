@@ -17,6 +17,7 @@
 
 package com.money.manager.ex.crashreport;
 
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -28,9 +29,15 @@ import androidx.appcompat.widget.Toolbar;
 
 import com.money.manager.ex.Constants;
 import com.money.manager.ex.R;
+import com.money.manager.ex.core.HaokeLocaleHelper;
 
 public class CrashReportActivity extends AppCompatActivity {
     private Intent intent = null;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(HaokeLocaleHelper.wrap(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

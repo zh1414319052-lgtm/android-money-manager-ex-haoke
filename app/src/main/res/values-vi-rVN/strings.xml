@@ -16,7 +16,7 @@
   ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">MoneyManagerEx</string>
+    <string name="app_name">Money Manager Ex</string>
     <!-- application -->
     <string name="application_name">Money Manager Ex</string>
     <string name="application_definition">Một ứng dụng đơn giản và dễ dàng sử dụng để quản lý tài chính cá nhân, tài khoản ngân hàng, ngân sách gia đình, và v.v...</string>

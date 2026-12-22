@@ -15,8 +15,8 @@
   ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources>
-    <color name="money_manager_ex_sign_dollar">#2B5429</color>
-    <color name="money_manager_ex_sign_bg">#4CAF50</color>
+    <color name="money_manager_ex_sign_dollar">#0F766E</color>
+    <color name="money_manager_ex_sign_bg">#DDF5EE</color>
     <!-- Green button -->
     <color name="GreenButtonStartColor">#4AA02C</color>
     <color name="GreenButtonEndColor">#348017</color>
@@ -70,24 +70,19 @@
     <!-- AChartEngine Colors -->
     <color name="theme_chart_labels_color">#CCCCCC</color>
 
-    <!-- Material Design -->
-    <!--<color name="md_primary">@color/material_teal_500</color>-->
-    <color name="md_primary">@color/material_green_700</color>
-    <!--<color name="md_primary_dark">@color/material_teal_700</color>-->
-    <color name="md_primary_dark">@color/material_green_900</color>
-    <!--<color name="md_primary_light">@color/material_teal_100</color>-->
-    <color name="md_primary_light">@color/material_green_300</color>
-    <!--<color name="md_accent">@color/material_green_500</color>-->
-    <color name="md_accent">@color/material_light_green_500</color>
-    <!--<color name="md_primary_text">@color/material_grey_900</color>-->
+    <!-- Material Design — Style C Frosted Mint Glassmorphism Palette -->
+    <color name="md_primary">@color/haoke_c_accent_teal</color>
+    <color name="md_primary_dark">@color/haoke_c_accent_teal_dark</color>
+    <color name="md_primary_light">@color/haoke_c_accent_teal_soft</color>
+    <color name="md_accent">@color/haoke_c_accent_teal_bright</color>
 
-    <color name="md_primary_text">@color/material_black</color>
-    <color name="md_secondary_text">#727272</color>
-    <color name="md_divider">#B6B6B6</color>
+    <color name="md_primary_text">@color/haoke_c_ink_primary_light</color>
+    <color name="md_secondary_text">@color/haoke_c_ink_secondary_light</color>
+    <color name="md_divider">@color/haoke_c_divider_light</color>
 
-    <color name="md_red">@color/material_red_700</color>
-    <color name="md_green">@color/material_green_700</color>
-    <color name="md_indigo">@color/material_indigo_500</color>
+    <color name="md_red">@color/haoke_c_expense_light</color>
+    <color name="md_green">@color/haoke_c_income_light</color>
+    <color name="md_indigo">@color/haoke_c_accent_blue_ink</color>
 
     <color name="color_dialog_number_button">#474747</color>
     <color name="color_dialog_number_operator">#222222</color>

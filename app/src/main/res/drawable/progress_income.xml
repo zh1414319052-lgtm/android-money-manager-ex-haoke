@@ -1,41 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  ~ Copyright (C) 2012-2018 The Android Money Manager Ex Project Team
-  ~
-  ~ This program is free software; you can redistribute it and/or
-  ~ modify it under the terms of the GNU General Public License
-  ~ as published by the Free Software Foundation; either version 3
-  ~ of the License, or (at your option) any later version.
-  ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
-  -->
-
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-
     <item android:id="@android:id/background">
-        <shape>
-            <solid android:color="@android:color/transparent" />
+        <shape android:shape="rectangle">
+            <solid android:color="#3D64748B" />
+            <corners android:radius="5dp" />
         </shape>
     </item>
     <item android:id="@android:id/secondaryProgress">
         <clip>
-            <shape>
-                <solid android:color="@color/md_green" />
+            <shape android:shape="rectangle">
+                <solid android:color="#5EEAD4" />
+                <corners android:radius="5dp" />
             </shape>
         </clip>
     </item>
     <item android:id="@android:id/progress">
         <clip>
-            <shape>
-                <solid android:color="@color/md_green" />
+            <shape android:shape="rectangle">
+                <gradient
+                    android:type="linear"
+                    android:angle="0"
+                    android:startColor="#16A34A"
+                    android:endColor="#0D9488" />
+                <corners android:radius="5dp" />
             </shape>
         </clip>
     </item>
-
 </layer-list>

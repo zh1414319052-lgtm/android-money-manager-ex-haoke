@@ -1,28 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  ~ Copyright (C) 2012-2018 The Android Money Manager Ex Project Team
-  ~
-  ~ This program is free software; you can redistribute it and/or
-  ~ modify it under the terms of the GNU General Public License
-  ~ as published by the Free Software Foundation; either version 3
-  ~ of the License, or (at your option) any later version.
-  ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
-  -->
-
 <resources>
-    <!-- theme used for decor view (the initial screen simulating a splash screen) -->
-    <!-- It is assigned to the application in the manifest, application block. -->
-    <style name="Theme.Splash" parent="@style/Theme.AppCompat">
+    <!-- Style C Frosted Mint splash & overlay styles -->
+    <style name="Theme.Splash" parent="@style/Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowBackground">@drawable/background_logo</item>
         <item name="windowNoTitle">true</item>
-        <!-- Opt-out Edge-to-Edge in Android 15 / SDK 35+ -->
-        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Toolbar Overlays -->
+    <style name="HaokeToolbarOverlay.Light" parent="ThemeOverlay.AppCompat.ActionBar">
+        <item name="android:textColorPrimary">@color/haoke_c_ink_primary_light</item>
+        <item name="android:textColorSecondary">@color/haoke_c_ink_secondary_light</item>
+        <item name="colorControlNormal">@color/haoke_c_ink_primary_light</item>
+        <item name="actionMenuTextColor">@color/haoke_c_ink_primary_light</item>
+    </style>
+
+    <style name="HaokeToolbarOverlay.Dark" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+        <item name="android:textColorPrimary">@color/haoke_c_ink_primary_dark</item>
+        <item name="android:textColorSecondary">@color/haoke_c_ink_secondary_dark</item>
+        <item name="colorControlNormal">@color/haoke_c_ink_primary_dark</item>
+        <item name="actionMenuTextColor">@color/haoke_c_ink_primary_dark</item>
+    </style>
+
+    <!-- Popup & Overflow Menus (Frosted rounded surfaces, zero M3 lavender) -->
+    <style name="HaokePopupMenu.Light" parent="Widget.AppCompat.Light.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_haoke_popup_light</item>
+    </style>
+
+    <style name="HaokePopupMenu.Dark" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_haoke_popup_dark</item>
+    </style>
+
+    <style name="HaokePopupOverlay.Light" parent="ThemeOverlay.AppCompat.Light">
+        <item name="android:colorBackground">@color/haoke_c_popup_light</item>
+        <item name="android:textColor">@color/haoke_c_ink_primary_light</item>
+        <item name="android:textColorPrimary">@color/haoke_c_ink_primary_light</item>
+        <item name="popupMenuStyle">@style/HaokePopupMenu.Light</item>
+        <item name="actionOverflowMenuStyle">@style/HaokePopupMenu.Light</item>
+        <item name="android:popupBackground">@drawable/bg_haoke_popup_light</item>
+    </style>
+
+    <style name="HaokePopupOverlay.Dark" parent="ThemeOverlay.AppCompat.Dark">
+        <item name="android:colorBackground">@color/haoke_c_popup_dark</item>
+        <item name="android:textColor">@color/haoke_c_ink_primary_dark</item>
+        <item name="android:textColorPrimary">@color/haoke_c_ink_primary_dark</item>
+        <item name="popupMenuStyle">@style/HaokePopupMenu.Dark</item>
+        <item name="actionOverflowMenuStyle">@style/HaokePopupMenu.Dark</item>
+        <item name="android:popupBackground">@drawable/bg_haoke_popup_dark</item>
+    </style>
+
+    <!-- AlertDialog Themes: single rounded windowBackground, dimmed backdrop, teal buttons -->
+    <style name="HaokeDialogButtonPositive.Light" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/haoke_c_accent_teal</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="HaokeDialogButtonNeutral.Light" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/haoke_c_ink_secondary_light</item>
+    </style>
+
+    <style name="HaokeDialogButtonPositive.Dark" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/haoke_c_accent_teal_light_darkmode</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="HaokeDialogButtonNeutral.Dark" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/haoke_c_ink_secondary_dark</item>
+    </style>
+
+    <style name="HaokeAlertDialog.Light" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="colorPrimary">@color/haoke_c_accent_teal</item>
+        <item name="colorAccent">@color/haoke_c_accent_teal</item>
+        <item name="android:windowBackground">@drawable/bg_haoke_dialog_light</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.56</item>
+        <item name="android:textColorPrimary">@color/haoke_c_ink_primary_light</item>
+        <item name="android:textColorSecondary">@color/haoke_c_ink_secondary_light</item>
+        <item name="buttonBarPositiveButtonStyle">@style/HaokeDialogButtonPositive.Light</item>
+        <item name="buttonBarNegativeButtonStyle">@style/HaokeDialogButtonNeutral.Light</item>
+        <item name="buttonBarNeutralButtonStyle">@style/HaokeDialogButtonNeutral.Light</item>
+    </style>
+
+    <style name="HaokeAlertDialog.Dark" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="colorPrimary">@color/haoke_c_accent_teal_light_darkmode</item>
+        <item name="colorAccent">@color/haoke_c_accent_teal_light_darkmode</item>
+        <item name="android:windowBackground">@drawable/bg_haoke_dialog_dark</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.64</item>
+        <item name="android:textColorPrimary">@color/haoke_c_ink_primary_dark</item>
+        <item name="android:textColorSecondary">@color/haoke_c_ink_secondary_dark</item>
+        <item name="buttonBarPositiveButtonStyle">@style/HaokeDialogButtonPositive.Dark</item>
+        <item name="buttonBarNegativeButtonStyle">@style/HaokeDialogButtonNeutral.Dark</item>
+        <item name="buttonBarNeutralButtonStyle">@style/HaokeDialogButtonNeutral.Dark</item>
     </style>
 </resources>
