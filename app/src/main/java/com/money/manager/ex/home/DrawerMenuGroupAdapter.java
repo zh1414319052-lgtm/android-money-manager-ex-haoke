@@ -49,7 +49,13 @@ public class DrawerMenuGroupAdapter
 
     @Override
     public Object getChild(int groupPosition, int childPosition) {
+        if (mChildItems == null || groupPosition < 0 || groupPosition >= mChildItems.size()) {
+            return null;
+        }
         ArrayList<DrawerMenuItem> tempChild = (ArrayList<DrawerMenuItem>) mChildItems.get(groupPosition);
+        if (tempChild == null || childPosition < 0 || childPosition >= tempChild.size()) {
+            return null;
+        }
         return tempChild.get(childPosition);
     }
 
@@ -92,6 +98,9 @@ public class DrawerMenuGroupAdapter
 
     @Override
     public int getChildrenCount(int groupPosition) {
+        if (mChildItems == null || groupPosition < 0 || groupPosition >= mChildItems.size()) {
+            return 0;
+        }
         ArrayList<String> children = (ArrayList<String>) mChildItems.get(groupPosition);
         if (children == null) {
             return 0;

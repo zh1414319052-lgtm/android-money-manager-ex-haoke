@@ -1,20 +1,20 @@
-> **资金管理器扩展版（Money Manager Ex）浩科社区优化版 `5.6.2-haoke.1`（Android 版）**  
+> **资金管理器扩展版（Money Manager Ex）浩科社区优化版 `5.6.2-haoke.2`（Android 版）**  
 > 本仓库为基于上游开源项目 [Android Money Manager Ex](https://github.com/moneymanagerex/android-money-manager-ex) `5.6.2`（commit `65a389993ad881a6e61d91d9e8e42c9132bc7848`，**GNU GPL v3.0**）的二次优化对应源码，**非上游官方发布**。  
 > - **统一公开下载页 / Official Haoke Download Page**：[https://www.haoke.org/software/9bd01770af47c65b](https://www.haoke.org/software/9bd01770af47c65b)  
 > - **配套桌面端对应源码（Windows / macOS，GNU GPL v2.0）**：[zh1414319052-lgtm/moneymanagerex-haoke](https://github.com/zh1414319052-lgtm/moneymanagerex-haoke)
 >
-> ### 本版核心优化 / What's Included in `5.6.2-haoke.1` (`versionCode 2008`)
-> - **风格 C 冰雾拟态毛玻璃界面、新图标与桌面小组件**：重绘自适应应用图标（前景/背景/单色，安全区居中无裁切）、重构首页净资产卡片/2×2 快捷工具栅格/账单卡片/月度收支进度条与深海青胶囊 FAB、全量统一弹窗/溢出菜单/抽屉毛玻璃表面与 Edge-to-Edge 系统栏图标极性，同步升级全部 4 套桌面小组件与 GPU 合成层交互动效（`HaokeMotionHelper`），内置 `design/design.haoke-ui.json` 与 `design/MOTION_SPEC.md`。
+> ### 本版核心优化 / What's Included in `5.6.2-haoke.2` (`versionCode 2009`)
+> - **风格 C 冰雾拟态毛玻璃界面、新图标与桌面小组件**：重绘自适应应用图标（前景/背景/单色，安全区居中无裁切）、重构首页净资产卡片/2×2 快捷工具栅格/无缝毛玻璃账户卡片/月度收支预算进度条与深海青胶囊 FAB、全量统一弹窗/溢出菜单/抽屉/密码页/关于页毛玻璃表面、全站浅/深色 Toolbar 菜单图标自动染色与 Edge-to-Edge 系统栏极性适配，同步升级全部 4 套桌面小组件与 GPU 合成层交互动效（`HaokeMotionHelper`），内置 `design/design.haoke-ui.json` 与 `design/MOTION_SPEC.md`。
 > - **8 项本地/局域网离线扩展功能**（不改标准 `.mmb` 表结构，与官方及桌面端双向兼容）：微信/支付宝/银行账单智能导入与双重去重、局域网直连同步（同 Wi-Fi 发现 + 仅限 RFC1918 私网 + SHA-256 校验 + 增量合并）、极速记账模板与离线自然语言/扣款短信解析、本地快照与一键时光机回滚、信用卡账单日/免息期计算与一键还款、月度财务健康体检与三色预算预警、小票图片采样压缩与 `LruCache` 缩略图图库、报销与借入借出往来追踪。
-> - **体验与合规修复**：系统第一语言严格映射（`zh*` → `资金管理器扩展版`，其余 → `Money Manager Ex`，132/132 语言标签零误差）、遥测关闭时绝不初始化 Amplitude SDK、`NotificationUtils` R8 静态分发修复、多选与 FAB 滚动修复。
+> - **体验与合规修复**：系统第一语言严格映射（`zh*` → `资金管理器扩展版`，其余 → `Money Manager Ex`，132/132 语言标签零误差）、遥测关闭时绝不初始化 Amplitude SDK、`NotificationUtils` R8 静态分发修复、抽屉菜单子项越界防护与多选/FAB 滚动修复。
 > - **Ed25519 签名更新检查器**：内置纯 Java RFC 8032 Ed25519 签名更新检查器（`HaokeEd25519Verifier` + `HaokeUpdateManager`，公钥 ID `haoke-updates-000ef7a45a5a58d5`，关于页/浩科扩展中心支持手动检查），发现新版本仅跳转官方详情页，不静默下载安装。
 >
 > ### 正式安装包校验与构建 / Formal Release Checksums & Build
-> - **Android Formal APK** (`资金管理器扩展版_5.6.2-haoke.1_Android.apk`, `com.money.manager.ex`, `versionCode 2008`, `targetSdk 36`):  
->   Size: `33,915,719` bytes · SHA-256: `e13c7c80a2c1a67adb58fd0f35c921b0db61d52b1bb34f063711d624587f0af9`  
+> - **Android Formal APK** (`资金管理器扩展版_5.6.2-haoke.2_Android.apk`, `com.money.manager.ex`, `versionCode 2009`, `targetSdk 36`):  
+>   Size: `33,916,299` bytes · SHA-256: `f832289666510b567271b36683b8aa23112ecbdbb649980e432c44b8e7dff3b7`  
 >   Signing Certificate (APK Signature Scheme v2): `CN=Haoke Tools Android Release, OU=Android Release, O=Haoke Tools, L=Hangzhou, ST=Zhejiang, C=CN` · Cert SHA-256: `2634cbd6f8e2b791b666fef1cde457f95662387ea292320c69f9a56dfc33dc01`
 > - **构建命令**：配置签名环境变量 `SIGNING_STORE_FILE`、`SIGNING_KEY_ALIAS`、`SIGNING_STORE_PASSWORD`、`SIGNING_KEY_PASSWORD` 后运行 `./gradlew :app:assembleFdroidRelease`（无密钥环境变量时默认以 debug 签名构建本地开发包）。
-> - **已验证 / 已知边界**：已通过 `:app:assembleFdroidRelease`（R8 混淆压缩 + `lintVitalFdroidRelease`）、`HaokeUpdateManagerTest`（Ed25519 验签/防回滚/防篡改/过期/撤销 5 组用例全 PASS）、`apksigner verify`、`aapt2 dump badging`（`BAD_LABELS=0`）及 3 遮罩图标安全区目检；本机连接的 MIUI 真机（Redmi K30 Pro）因系统「USB 安装」安全确认策略拦截（`INSTALL_FAILED_USER_RESTRICTED`），真机实装截屏与 `gfxinfo` 帧率实测待用户在手机端放行 USB 安装后补测。
+> - **已验证 / 真机实测记录**：已通过 `:app:assembleFdroidRelease`（R8 + `lintVitalFdroidRelease`）、`HaokeUpdateManagerTest`（5/5 PASS）、`apksigner verify`、`aapt2 dump badging`（`BAD_LABELS=0`），并在物理真机 **Redmi K30 Pro（Android 12 / 60Hz / 1080×2400 / 440dpi）** 上实装完成冷启动（`359–486 ms`）、浅/深色首页、抽屉、弹窗、健康体检、信用卡中心、关于与更新检查全流程验收（`0` 崩溃；`dumpsys gfxinfo` `Janky frames = 3.60%–3.67%`、`P50 = 10–12ms`、`P95 = 22–30ms`、`Slow bitmap uploads = 0`；设计稿三联审校浅色 `84.29` / 深色 `89.56`、`warnings = []`）。
 >
 > ---
 >

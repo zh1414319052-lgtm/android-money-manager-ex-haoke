@@ -37,14 +37,35 @@ public class HaokeHealthDashboardActivity extends HaokeToolBaseActivity {
 
         LinearLayout navCard = createCard(root);
         LinearLayout navRow = createHorizontalRow(navCard);
+        navRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
         Button prevBtn = createStyledButton("<", false);
+        prevBtn.setMinWidth(0);
+        prevBtn.setMinimumWidth(0);
+        prevBtn.setPadding(0, 0, 0, 0);
+        LinearLayout.LayoutParams arrowLp = new LinearLayout.LayoutParams(dp(44), dp(40));
+        prevBtn.setLayoutParams(arrowLp);
+
         monthLabel = new TextView(this);
         monthLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
         monthLabel.setTypeface(null, Typeface.BOLD);
+        monthLabel.setGravity(android.view.Gravity.CENTER);
+        monthLabel.setSingleLine(true);
         LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         monthLabel.setLayoutParams(mlp);
+
         Button nextBtn = createStyledButton(">", false);
+        nextBtn.setMinWidth(0);
+        nextBtn.setMinimumWidth(0);
+        nextBtn.setPadding(0, 0, 0, 0);
+        LinearLayout.LayoutParams nextLp = new LinearLayout.LayoutParams(dp(44), dp(40));
+        nextLp.setMarginEnd(dp(10));
+        nextBtn.setLayoutParams(nextLp);
+
         Button thisBtn = createStyledButton(HaokeDataStore.tr(this, "本月", "Now"), true);
+        thisBtn.setMinWidth(0);
+        thisBtn.setMinimumWidth(0);
+        thisBtn.setPadding(dp(18), 0, dp(18), 0);
+        thisBtn.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(40)));
 
         prevBtn.setOnClickListener(v -> {
             curMonth--;
@@ -76,7 +97,7 @@ public class HaokeHealthDashboardActivity extends HaokeToolBaseActivity {
     }
 
     private void refresh() {
-        monthLabel.setText(String.format(Locale.US, "  %04d-%02d", curYear, curMonth));
+        monthLabel.setText(String.format(Locale.US, "%04d-%02d", curYear, curMonth));
         int y = curYear;
         int m = curMonth;
         runAsync(() -> {

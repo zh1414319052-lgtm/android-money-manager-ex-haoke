@@ -57,12 +57,19 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/RaisedButton">
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp">
                 <com.money.manager.ex.view.RobotoButton
                     android:id="@+id/createDatabaseButton"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/create_db" />
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_haoke_fab_pill"
+                    android:stateListAnimator="@null"
+                    android:text="@string/create_db"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
         <!-- Open Database text -->
@@ -75,12 +82,19 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            style="@style/RaisedButton">
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp">
             <com.money.manager.ex.view.RobotoButton
                 android:id="@+id/openDatabaseButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/open_database" />
+                android:layout_height="48dp"
+                android:background="?attr/haokeGlassTileBg"
+                android:stateListAnimator="@null"
+                android:text="@string/open_database"
+                android:textAllCaps="false"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <!-- Configure Synchronisation text -->
@@ -101,12 +115,19 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/RaisedButton">
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp">
                 <com.money.manager.ex.view.RobotoButton
                     android:id="@+id/openCloudDatabaseButton"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Open from Cloud (PocketBase)" />
+                    android:layout_height="48dp"
+                    android:background="?attr/haokeGlassTileBg"
+                    android:stateListAnimator="@null"
+                    android:text="Open from Cloud (PocketBase)"
+                    android:textAllCaps="false"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
         </LinearLayout>

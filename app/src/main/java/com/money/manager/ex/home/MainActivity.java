@@ -1003,6 +1003,9 @@ public class MainActivity
             childItems.add(reportMenu);
         }
 
+        // Haoke Community Edition Toolbox (aligned 1:1 with menu_haoke_toolbox in getDrawerMenuItems)
+        childItems.add(null);
+
         // Settings
         childItems.add(null);
 
@@ -1018,7 +1021,9 @@ public class MainActivity
         drawerList.setOnGroupClickListener((parent, v, groupPosition, id) -> {
             if (mDrawer == null) return false;
             // if the group has child items, do not e.
-            ArrayList<String> children = (ArrayList<String>) childItems.get(groupPosition);
+            ArrayList<String> children = (groupPosition >= 0 && groupPosition < childItems.size())
+                    ? (ArrayList<String>) childItems.get(groupPosition)
+                    : null;
             if (children != null) return false;
 
             // Highlight the selected item, update the title, and close the drawer

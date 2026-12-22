@@ -19,15 +19,22 @@ package com.money.manager.ex.database;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
+import android.view.Window;
 import android.widget.Button;
 import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.money.manager.ex.MmexApplication;
 import com.money.manager.ex.R;
 import com.money.manager.ex.core.HaokeLocaleHelper;
+import com.money.manager.ex.core.UIHelper;
 import com.money.manager.ex.home.MainActivity;
 
 public class PasswordActivity
@@ -44,8 +51,38 @@ public class PasswordActivity
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        UIHelper uiHelper = new UIHelper(this);
+        boolean isDark = uiHelper.isUsingDarkTheme();
+        setTheme(uiHelper.getThemeId());
         super.onCreate(savedInstanceState);
+
+        Window window = getWindow();
+        if (window != null) {
+            WindowCompat.setDecorFitsSystemWindows(window, false);
+            window.setStatusBarColor(Color.TRANSPARENT);
+            window.setNavigationBarColor(Color.TRANSPARENT);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                window.setStatusBarContrastEnforced(false);
+                window.setNavigationBarContrastEnforced(false);
+            }
+            WindowInsetsControllerCompat controller =
+                    WindowCompat.getInsetsController(window, window.getDecorView());
+            if (controller != null) {
+                controller.setAppearanceLightStatusBars(!isDark);
+                controller.setAppearanceLightNavigationBars(!isDark);
+            }
+        }
+
         setContentView(R.layout.activity_password);
+
+        View root = findViewById(R.id.passwordRootContainer);
+        if (root != null) {
+            root.setBackgroundResource(isDark ? R.drawable.bg_haoke_canvas_dark : R.drawable.bg_haoke_canvas_light);
+        }
+        View card = findViewById(R.id.passwordGlassCard);
+        if (card != null) {
+            card.setBackgroundResource(isDark ? R.drawable.bg_haoke_glass_card_dark : R.drawable.bg_haoke_glass_card_light);
+        }
 
         // get dbPath
         this.dbPath = getIntent().getStringExtra(MainActivity.EXTRA_DATABASE_PATH);

@@ -40,10 +40,14 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
+import android.graphics.drawable.Drawable;
 import android.provider.DocumentsContract;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+
+import androidx.core.graphics.drawable.DrawableCompat;
 
 import com.money.manager.ex.R;
 import com.money.manager.ex.core.Core;
@@ -193,6 +197,24 @@ public abstract class MmxBaseFragmentActivity
         return false;
     }
 
+
+    @Override
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        boolean handled = super.onPrepareOptionsMenu(menu);
+        if (menu != null) {
+            int tint = new UIHelper(this).getToolbarItemColor();
+            for (int i = 0; i < menu.size(); i++) {
+                MenuItem item = menu.getItem(i);
+                Drawable icon = item != null ? item.getIcon() : null;
+                if (icon != null) {
+                    Drawable wrapped = DrawableCompat.wrap(icon.mutate());
+                    DrawableCompat.setTint(wrapped, tint);
+                    item.setIcon(wrapped);
+                }
+            }
+        }
+        return handled;
+    }
 
     @Override
     public void setContentView(int layoutResID) {

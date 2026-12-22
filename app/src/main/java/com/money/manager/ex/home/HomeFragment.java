@@ -201,9 +201,14 @@ public class HomeFragment
             public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
                 old_onCreateOptionsMenu(menu, menuInflater);
 
+                UIHelper uiHelper = new UIHelper(getActivity());
+                MenuItem searchItem = menu.findItem(R.id.menu_search);
+                if (searchItem != null) {
+                    searchItem.setIcon(uiHelper.getIcon(GoogleMaterial.Icon.gmd_search));
+                }
+
                 MenuItem hideBalancesItem = menu.findItem(R.id.menu_hide_balances);
                 if (hideBalancesItem != null) {
-                    UIHelper uiHelper = new UIHelper(getActivity());
                     hideBalancesItem.setIcon(uiHelper.getIcon(mHideBalances ?
                             GoogleMaterial.Icon.gmd_visibility : GoogleMaterial.Icon.gmd_visibility_off));
                     hideBalancesItem.setTitle(mHideBalances ? R.string.show_balances : R.string.hide_balances);
